@@ -249,3 +249,13 @@
   .merch-feature .pair .shot{border:1px solid var(--line)}
   @media (max-width:880px){.merch-grid{grid-template-columns:1fr 1fr}.merch-feature{grid-template-columns:1fr}}
   @media (max-width:480px){.merch-grid{grid-template-columns:1fr}}
+
+  /* merch: front/back swap + lookbook */
+  .product .shot{position:relative}
+  .product .shot img.back{position:absolute;inset:0;margin:auto;opacity:0;transition:opacity .35s,transform .35s}
+  .product:hover .shot img.back{opacity:1}
+  .product:hover .shot img.front.has-back{opacity:0}
+  .product .shot img.front{transition:opacity .35s,transform .35s}
+  .lookbook{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .lookbook img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--line)}
+  @media (max-width:880px){.lookbook{grid-template-columns:1fr 1fr}}
