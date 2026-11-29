@@ -297,3 +297,11 @@
   .hero-video{aspect-ratio:3/4;height:min(74vh,660px);border-color:var(--acid);box-shadow:14px 14px 0 var(--acid)}
   .hero-video .badge{background:var(--acid)}
   @media (max-width:880px){.hero-video{aspect-ratio:auto;height:auto;box-shadow:none}.hero-video video{object-position:center 40%}}
+
+  /* IDFK reactions */
+  .reacts{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+  .reacts .cov{width:260px;aspect-ratio:1;object-fit:cover;border:2px solid var(--acid);box-shadow:10px 10px 0 var(--acid)}
+  .reacts ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:22px 40px}
+  .reacts q{display:block;font-family:var(--display);font-weight:800;font-size:clamp(17px,1.7vw,22px);line-height:1.2;quotes:"\201C" "\201D"}
+  .reacts cite{display:block;margin-top:6px;font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acid)}
+  @media (max-width:880px){.reacts{grid-template-columns:1fr;gap:32px}.reacts .cov{width:200px}.reacts ul{grid-template-columns:1fr}}
