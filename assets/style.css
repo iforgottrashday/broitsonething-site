@@ -268,3 +268,5 @@
     .booking h2{font-size:clamp(34px,11vw,56px)}
     .hero .tag{line-height:1.8}
   }
+
+  .product .go[style*="flex"]::after{content:none}
