@@ -30,7 +30,7 @@ In GoDaddy: **My Products → broitsonething.com → DNS**.
 | A     | @    | 185.199.109.153               |
 | A     | @    | 185.199.110.153               |
 | A     | @    | 185.199.111.153               |
-| CNAME | www  | YOUR-GITHUB-USERNAME.github.io |
+| CNAME | www  | iforgottrashday.github.io |
 
 Changes can take from a few minutes up to a day.
 
