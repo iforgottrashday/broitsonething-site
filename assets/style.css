@@ -352,3 +352,7 @@
     h2:hover,.btn:hover{animation:none}
     .js .reveal{opacity:1;transform:none;transition:none}
   }
+
+.viz-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.viz-grid .feature-cap b{font-size:1rem}
+@media(max-width:860px){.viz-grid{grid-template-columns:1fr}}
