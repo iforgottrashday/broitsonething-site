@@ -294,3 +294,6 @@
     .hero .tag,.hero .tag b{color:#e8e8ee;text-shadow:0 1px 8px rgba(0,0,0,.9)}
     .hero .hero-grid>div:first-child{padding-top:46vh}
   }
+  .hero-video{aspect-ratio:3/4;height:min(74vh,660px);border-color:var(--acid);box-shadow:14px 14px 0 var(--acid)}
+  .hero-video .badge{background:var(--acid)}
+  @media (max-width:880px){.hero-video{aspect-ratio:auto;height:auto;box-shadow:none}.hero-video video{object-position:center 40%}}
