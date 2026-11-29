@@ -41,7 +41,7 @@ Back in **Settings → Pages**, once the domain check passes, tick **Enforce HTT
 
 ## 7. Only then: Wix
 - The Merch page says "coming soon" until your Etsy shop is live.
-- Your logo and press photos are now hosted on the new site. Cover art and merch images still load from Wix, so **don't delete the Wix site** until those are moved too.
+- Every image is now hosted on the new site, so the Wix site can be deleted once the new site has been live for a couple of days.
 
 ## Things still to swap in
 - Etsy shop link (Merch page)
