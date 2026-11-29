@@ -1,0 +1,4 @@
+exclude:
+  - CLAUDE.md
+  - SETUP.md
+  - _build

@@ -1,0 +1,751 @@
+"""Generates the static One Thing site into the repo root. Edit the constants/pages here and re-run:
+    python3 _build/build.py
+"""
+import json, os, pathlib, hashlib
+
+OUT = pathlib.Path(__file__).resolve().parent.parent  # repo root (this file lives in _build/)
+ASSET_V = hashlib.md5((OUT / "assets/style.css").read_bytes() + (OUT / "assets/site.js").read_bytes()).hexdigest()[:8]
+DOMAIN = "https://www.broitsonething.com"
+
+W = "https://static.wixstatic.com/media/"
+IMG = {
+    "logo": "/images/one-thing-logo.png",
+    "favicon": "/images/favicon.png",
+    "jacket": "/images/one-thing-jacket.jpg",
+    "venice": "/images/one-thing-venice.jpg",
+    "chicago": "/images/one-thing-chicago.jpg",
+    "share": "/images/share.jpg",
+    "idfk": "/images/cover-idfk.jpg",
+    "gummy": "/images/cover-gummy.jpg",
+    "surprise": "/images/cover-surprise-mf.jpg",
+    "everything": "/images/cover-everything-loaded.jpg",
+    "hypnosis": "/images/cover-hypnosis.jpg",
+    "riddim": "/images/playlist-riddim-for-djs.jpg",
+    "hoodie": "/images/merch/hoodie-back.webp",
+    "tee_red": "/images/merch/tee-front.webp",
+    "mix_oct": "/images/mix-october-2026-riddim.jpg",
+    "mix_wub": "/images/mix-wub-sandwich.jpg",
+    "mix_swamp": "/images/mix-swampy-wubs.jpg",
+    "profile": "/images/one-thing-profile.jpg",
+    "bw": "/images/one-thing-bw.jpg",
+}
+
+SPOTIFY = "https://open.spotify.com/artist/4Ao6fECZ6oGkJ9uabXRJIV"
+SC = "https://soundcloud.com/broitsonething"
+YT = "https://www.youtube.com/@shawnmatthewvibes"
+IG = "https://www.instagram.com/broitsonething"
+TT = "https://www.tiktok.com/@broitsonething"
+FB = "https://www.facebook.com/broitsonething"
+EMAIL = "info@shawnmatthew.com"
+PHONE_TEL, PHONE = "tel:15134004720", "513-400-4720"
+BOOK_MAIL = f"mailto:{EMAIL}?subject=One%20Thing%20Booking%20Inquiry"
+
+# Fourthwall store. Set SHOP_LIVE = True (below) once shop.broitsonething.com loads.
+SHOP_URL = "https://shop.broitsonething.com"
+SP = "https://shop.broitsonething.com/products/"
+PRESAVE_URL = "https://distrokid.com/hyperfollow/onething1/surprise-mf"
+DROP_ISO = "2026-12-04T00:00:00-05:00"
+
+IDFK = "https://open.spotify.com/track/3NnJxuHOIrjuUmQeSTVJSX"
+GUMMY = "https://open.spotify.com/track/0lxn7jtNGoNomkbPOA1Sp9"
+HYP_SPOTIFY = "https://open.spotify.com/album/7vM3bdSDQ2LKIc8Do8xraT"
+HYP_APPLE = "https://music.apple.com/us/album/hypnosis/6803269518"
+HYP_YT = "https://youtube.com/playlist?list=OLAK5uy_mnV-CSbpd-vK0JFch08xQiBuvO7GrNi_o"
+HYP_SC = "https://soundcloud.com/broitsonething/sets/one-thing-album"
+HYP_VINYL = "https://elasticstage.com/soundcloud/releases/one-thing-hypnosis-album"
+HYP_BEATPORT = "https://www.beatport.com/release/hypnosis/7367413"
+RIDDIM_SPOTIFY = "https://open.spotify.com/playlist/7IgwXTfnMsNa9rrYEqkp5e"
+RIDDIM_SC = "https://soundcloud.com/broitsonething/sets/riddim-for-djs"
+DEMO_VIDEO = "2RBPOCl12bA"
+UPLOADS_PLAYLIST = "UUNtN4t3O-cPLLX4vUvR8xYw"
+LOGO_ZIP = "/files/One-Thing-Logo-Files.zip"
+PHOTO_ZIP = "/files/One-Thing-Press-Photos.zip"
+
+def x(url):  # external link attrs
+    return f'href="{url}" target="_blank" rel="noopener"'
+
+def sc_player(path, h=166):
+    src = (f"https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/broitsonething/{path}"
+           "&color=%23c6ff00&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false")
+    return f'<iframe height="{h}" scrolling="no" allow="autoplay" loading="lazy" title="One Thing on SoundCloud" src="{src}"></iframe>'
+
+def yt(src, title):
+    return (f'<div class="video"><iframe src="{src}" title="{title}" loading="lazy" '
+            'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>')
+
+NAV = [("/", "Home"), ("/music/", "Music"), ("/hypnosis/", "Hypnosis"), ("/video/", "Video"),
+       ("/presskit/", "Press Kit"), ("/merch/", "Shop")]
+
+ARTIST_LD = {
+    "@context": "https://schema.org", "@type": "MusicGroup", "name": "One Thing",
+    "url": DOMAIN + "/", "image": DOMAIN + "/images/one-thing-jacket.jpg", "logo": DOMAIN + "/images/one-thing-logo.png", "genre": ["Dubstep", "Riddim", "Tearout"],
+    "foundingLocation": {"@type": "Place", "name": "Cincinnati, Ohio"},
+    "member": {"@type": "Person", "name": "Shawn Matthew Silvers"},
+    "email": EMAIL, "sameAs": [SPOTIFY, SC, YT, IG, TT, FB],
+}
+
+def page(path, title, desc, body, ld=None, extra_head="", noindex=False):
+    url = DOMAIN + path
+    nav = "\n".join(f'<li><a href="{h}"{" class=\"active\" aria-current=\"page\"" if h == path else ""}>{t}</a></li>' for h, t in NAV)
+    lds = "".join(f'<script type="application/ld+json">{json.dumps(d)}</script>\n' for d in (ld or []))
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+{'<meta name="robots" content="noindex">' if noindex else ''}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="One Thing">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{DOMAIN}{IMG['share']}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="{IMG['favicon']}">
+<link rel="apple-touch-icon" href="{IMG['favicon']}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v={ASSET_V}">
+{lds}{extra_head}</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a href="/" class="logo"><img src="{IMG['logo']}" alt="One Thing home"></a>
+    <ul id="menu">
+{nav}
+    </ul>
+    <a href="{BOOK_MAIL}" class="btn acid book">Book One Thing</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</nav>
+<main>
+{body}
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="socials">
+        <a {x(SPOTIFY)}>Spotify</a><a {x(SC)}>SoundCloud</a><a {x(YT)}>YouTube</a>
+        <a {x(IG)}>Instagram</a><a {x(TT)}>TikTok</a><a {x(FB)}>Facebook</a>
+      </div>
+      <p class="foot-contact">Booking &amp; management: <a href="{BOOK_MAIL}">{EMAIL}</a> · <a href="{PHONE_TEL}">{PHONE}</a></p>
+    </div>
+    <img src="{IMG['logo']}" alt="" style="height:40px;width:auto">
+    <small>© 2026 One Thing · 20k Leagues Records</small>
+  </div>
+</footer>
+<script src="/assets/site.js?v={ASSET_V}"></script>
+</body>
+</html>
+"""
+    f = OUT / path.lstrip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(html)
+
+def card(href, img, alt, meta, title, text="", go="Listen", external=True):
+    art = f'<img src="{img}" alt="{alt}" loading="lazy">' if img else f'<div class="gen-art">{alt}</div>'
+    link = x(href) if external else f'href="{href}"'
+    p = f"<p>{text}</p>" if text else ""
+    return f'''<a class="card" {link}>
+        <div class="art">{art}</div>
+        <div class="info"><span class="meta">{meta}</span><h3>{title}</h3>{p}<span class="go">{go}</span></div>
+      </a>'''
+
+RELEASES = [
+    card(IDFK, IMG["idfk"], "IDFK cover art", "Single · Out now", "IDFK", "Spotify, Beatport and all platforms."),
+    card(GUMMY, IMG["gummy"], "Gummy (One Thing Remix) cover art", "Remix · Out now", "Gummy<br>(One Thing Remix)", "Digifits original, remixed by One Thing."),
+    card(SC + "/01-everything-loaded", IMG["everything"], "Everything Loaded dubstep edit cover art", "Dubstep edit · SoundCloud", "Everything Loaded", "Free on SoundCloud."),
+]
+MIXES = [
+    card(SC + "/riddim-30-min-dj-set-nov-2026/s-9nyQ6wItnSE", None, "RIDDIM<br>30", "30 min · Nov 2026", "Riddim 30 Min DJ Set", go="Play"),
+    card(SC + "/october-2026-riddim-dj-mix", IMG["mix_oct"], "October 2026 Riddim DJ Mix cover", "20 min · Oct 2026", "October Riddim Mix", go="Play"),
+    card(SC + "/wubsandwich", IMG["mix_wub"], "Wub Sandwich Mix cover", "34 min", "Wub Sandwich", go="Play"),
+    card(SC + "/swampy-wubs-mix", IMG["mix_swamp"], "Swampy Wubs Mix cover", "59 min", "Swampy Wubs", go="Play"),
+]
+
+COUNTDOWN = f'''<div class="count" data-drop="{DROP_ISO}" aria-live="polite">
+        <div><b data-k="d">--</b><span>Days</span></div>
+        <div><b data-k="h">--</b><span>Hours</span></div>
+        <div><b data-k="m">--</b><span>Min</span></div>
+        <div><b data-k="s">--</b><span>Sec</span></div>
+      </div>'''
+
+SOON = f'''<section class="soon" id="next">
+  <div class="wrap soon-grid">
+    <img src="{IMG['surprise']}" alt="One Thing – Surprise MF single cover art">
+    <div>
+      <div class="label">Next drop</div>
+      <h2>Surprise MF</h2>
+      <div class="date">Friday, December 4 · 12AM</div>
+      {COUNTDOWN}
+      <div class="btns"><a class="btn hot" {x(PRESAVE_URL)} data-drop-cta="{PRESAVE_URL}">Pre-save</a></div>
+    </div>
+  </div>
+</section>'''
+
+PLAYLIST = f'''<section id="playlist">
+  <div class="wrap album-grid">
+    <div>
+      <div class="label">Playlist · For DJs</div>
+      <h2>Riddim for DJs</h2>
+      <p class="copy">Heavy riddim picked by One Thing for building your next set. Follow it on Spotify, or grab the tracks on SoundCloud.</p>
+      <div class="btns">
+        <a class="btn acid" {x(RIDDIM_SPOTIFY)}>Follow on Spotify</a>
+        <a class="btn" {x(RIDDIM_SC)}>Listen on SoundCloud</a>
+      </div>
+    </div>
+    <a {x(RIDDIM_SPOTIFY)}><img src="{IMG['riddim']}" alt="Riddim for DJs playlist cover" loading="lazy"></a>
+  </div>
+</section>'''
+
+BOOKING = f'''<section class="booking" id="book">
+  <div class="wrap">
+    <div class="label" style="justify-content:center">Booking &amp; management</div>
+    <h2>Book One Thing</h2>
+    <p>Clubs, festivals, private events and collabs. Grab the press kit for bio, photos and music.</p>
+    <div class="btns">
+      <a class="btn acid" href="{BOOK_MAIL}">Email for booking</a>
+      <a class="btn" href="/presskit/">View press kit</a>
+    </div>
+    <div class="contact"><a href="{BOOK_MAIL}">{EMAIL}</a><a href="{PHONE_TEL}">{PHONE}</a></div>
+  </div>
+</section>'''
+
+def reacts(sid, title, cover, url, quotes):
+    items = "".join(f'<li><q>{q}</q><cite>{c}</cite></li>' for q, c in quotes)
+    return f'''<section id="{sid}">
+  <div class="wrap">
+    <div class="label">What they're saying about {title}</div>
+    <div class="reacts" style="margin-top:28px">
+      <a href="{url}" target="_blank" rel="noopener"><img class="cov" src="{cover}" alt="{title} cover art" loading="lazy"></a>
+      <ul>{items}</ul>
+    </div>
+  </div>
+</section>'''
+
+REACTS = reacts("idfk-press", "IDFK", "/images/cover-idfk.jpg", "https://open.spotify.com/track/3NnJxuHOIrjuUmQeSTVJSX", [
+    ("Sick bass groove", "Electronic Festival"), ("Fresh and heavy-hitting sound", "EKM.co"),
+    ("Gritty, sharp sound design", "Duke Gray"), ("The quality is on point", "EmkayMusic"),
+    ("The production feels really cool", "T-Verse"), ("I really like the vibe", "Kumori City")])
+
+SMF_REACTS = reacts("surprise-mf-press", "Surprise MF", "/images/cover-surprise-mf.jpg", "https://distrokid.com/hyperfollow/onething1/surprise-mf", [
+    ("Truly super sweet stuff", "Ingrown Radio"), ("The switch up is sick", "King Step"),
+    ("The drop was pretty sick", "Team Blackout Official"), ("Sick bass groove", "Electronic Festival"),
+    ("Really cool track", "MindGum"), ("Great track", "Oyogi Records"), ("Cool and cosy vibe", "Duke Gray")])
+
+QUOTES = '''<div class="quotes">
+    <div class="quote"><q>Hits like a Red Bull-fueled freight train.</q><cite>— Melodrift</cite></div>
+    <div class="quote"><q>Hits like a sucker punch in a mosh pit.</q><cite>— Entertainment Now</cite></div>
+  </div>'''
+
+# ---------------------------------------------------------------- HOME
+page("/", "One Thing | Dubstep Producer & DJ – Cincinnati",
+     "One Thing is a dubstep producer and DJ from Cincinnati, Ohio. IDFK and Gummy (One Thing Remix) out now. Hypnosis hit #3 on Beatport's dubstep albums chart.",
+     f'''<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1 class="logo-h1"><img src="{IMG['logo']}" alt="One Thing"></h1>
+        <p class="tag"><b>Dubstep producer &amp; DJ</b> <span style="white-space:nowrap">· Cincinnati, OH</span></p>
+        <div class="btns">
+          <a class="btn acid" {x(SPOTIFY)}>Follow on Spotify</a>
+          <a class="btn" {x(SC)}>SoundCloud</a>
+        </div>
+        <p class="new">New single <a {x(IDFK)}>IDFK – out now</a></p>
+      </div>
+      <div class="hero-video">
+        <span class="badge">Live</span>
+        <video autoplay muted loop playsinline preload="auto" poster="/images/hero-poster.jpg" aria-label="One Thing DJing to a packed crowd">
+          <source src="/video/one-thing-live.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+    <div class="wub" aria-hidden="true" id="wub"></div>
+  </div>
+</header>
+
+{SOON}
+
+{SMF_REACTS}
+
+<section id="music">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="label">Releases</div><h2>Latest music</h2></div>
+      <a class="btn" href="/music/">All music</a>
+    </div>
+    <div class="grid">
+      {"".join(RELEASES)}
+    </div>
+  </div>
+</section>
+
+{REACTS}
+
+<section id="hypnosis">
+  <div class="wrap album-grid">
+    <a href="/hypnosis/"><img src="{IMG['hypnosis']}" alt="One Thing – Hypnosis album cover" loading="lazy"></a>
+    <div>
+      <div class="label">The album</div>
+      <h2>Hypnosis</h2>
+      <div class="rank"><b>#3</b><span>Dubstep album<br>on Beatport</span></div>
+      <p class="copy">The debut full-length from One Thing. Streaming everywhere, and on vinyl.</p>
+      <div class="btns">
+        <a class="btn acid" href="/hypnosis/">Listen now</a>
+        <a class="btn" {x(HYP_VINYL)}>Order vinyl</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mixes">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="label">DJ mixes</div><h2>Mixes</h2></div>
+      <a class="btn" {x(SC)}>Follow on SoundCloud</a>
+    </div>
+    <div class="grid four">
+      {"".join(MIXES)}
+    </div>
+  </div>
+</section>
+
+{PLAYLIST}
+
+<section id="shop">
+  <div class="wrap merch-feature">
+    <div>
+      <div class="label">Merch</div>
+      <h2>Rep the wub</h2>
+      <p class="copy" style="color:var(--muted);margin-top:16px;max-width:44ch">Hoodies and tees with the logo up front and the hand on the back, stickers, music downloads and vinyl. The store is open.</p>
+      <div class="btns"><a class="btn acid" href="/merch/">Shop now</a></div>
+    </div>
+    <div class="pair">
+      <a class="product" href="/merch/"><div class="shot"><img src="{IMG['hoodie']}" alt="One Thing hoodie, back" loading="lazy"></div></a>
+      <a class="product" href="/merch/"><div class="shot"><img src="{IMG['tee_red']}" alt="One Thing tee, front" loading="lazy"></div></a>
+    </div>
+  </div>
+</section>
+
+{BOOKING}
+
+<section style="padding:64px 0">
+  <div class="wrap">
+    <h2 style="font-size:clamp(22px,3vw,30px)">One Thing – Dubstep Producer &amp; DJ from Cincinnati, Ohio</h2>
+    <p class="note" style="max-width:80ch">One Thing is a dubstep producer and DJ based in Cincinnati, Ohio, making dubstep, riddim and tearout. His debut album <i>Hypnosis</i> reached #3 on Beatport's dubstep album chart and is available on all streaming platforms and on vinyl. His newest releases are the single <i>IDFK</i> and <i>Gummy (One Thing Remix)</i>, with <i>Surprise MF</i> dropping Friday, December 4. Releases are on 20k Leagues Records.</p>
+  </div>
+</section>''', ld=[ARTIST_LD])
+
+# ---------------------------------------------------------------- MUSIC
+page("/music/", "Music | One Thing – Dubstep Producer & DJ",
+     "Stream every One Thing release: IDFK, Gummy (One Thing Remix), the Hypnosis album, Fondue remix and DJ mixes. Dubstep, riddim and tearout from Cincinnati.",
+     f'''<section class="page-hero">
+  <div class="wrap">
+    <div class="label">Music</div>
+    <h1>All <span>the wubs</span></h1>
+    <p class="sub">Singles, remixes, the debut album and DJ mixes from One Thing. Dubstep, riddim and tearout out of Cincinnati.</p>
+    <div class="btns">
+      <a class="btn acid" {x(SPOTIFY)}>Follow on Spotify</a>
+      <a class="btn" {x(SC)}>Follow on SoundCloud</a>
+    </div>
+  </div>
+</section>
+
+{SOON}
+
+<section>
+  <div class="wrap">
+    <div class="head"><div><div class="label">Out now</div><h2>Releases</h2></div></div>
+    <div class="grid">
+      {"".join(RELEASES)}
+      {card("/hypnosis/", IMG["hypnosis"], "Hypnosis album cover", "Album · #3 Beatport Dubstep", "Hypnosis", "The debut album. Streaming and on vinyl.", go="Open", external=False)}
+      {card(SC + "/one-thing-fondue-remix", "/images/cover-fondue.jpg", "Fondue (One Thing Remix) cover art", "Remix · Viral on TikTok", "Fondue (One Thing Remix)", "The SonReal remix that blew up on TikTok.")}
+      {card(SC + "/riddim-part-1", "/images/cover-riddim-part-1.jpg", "Riddim Part 1 cover art", "Riddim · SoundCloud", "Riddim Part 1", "Heavy riddim, free on SoundCloud.")}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><div><div class="label">Spotify</div><h2>Top tracks</h2></div></div>
+    <div class="embed-box">
+      <iframe height="452" loading="lazy" title="One Thing on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/artist/4Ao6fECZ6oGkJ9uabXRJIV?theme=0"></iframe>
+    </div>
+  </div>
+</section>
+
+{PLAYLIST}
+
+<section style="padding-top:0;border-top:none">
+  <div class="wrap">
+    <div class="embed-box">
+      <iframe height="452" loading="lazy" title="Riddim for DJs playlist on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/playlist/7IgwXTfnMsNa9rrYEqkp5e?theme=0"></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="mixes">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="label">DJ mixes</div><h2>Mixes</h2></div>
+      <a class="btn" {x(SC)}>All mixes on SoundCloud</a>
+    </div>
+    <div class="grid four">
+      {"".join(MIXES)}
+    </div>
+  </div>
+</section>
+
+{BOOKING}''', ld=[ARTIST_LD])
+
+# ---------------------------------------------------------------- HYPNOSIS
+ALBUM_LD = {
+    "@context": "https://schema.org", "@type": "MusicAlbum", "name": "Hypnosis",
+    "byArtist": {"@type": "MusicGroup", "name": "One Thing", "url": DOMAIN + "/"},
+    "datePublished": "2026-09-04", "genre": "Dubstep", "image": DOMAIN + IMG["hypnosis"],
+    "url": DOMAIN + "/hypnosis/", "recordLabel": "20k Leagues Records",
+    "sameAs": [HYP_SPOTIFY, HYP_APPLE, HYP_SC, HYP_BEATPORT],
+}
+page("/hypnosis/", "Hypnosis – One Thing | Debut Dubstep Album",
+     "Hypnosis, the debut dubstep album from One Thing. #3 on Beatport's dubstep albums chart. Stream on Spotify, Apple Music, YouTube and SoundCloud, or own it on vinyl.",
+     f'''<section class="page-hero">
+  <div class="wrap album-grid">
+    <img src="{IMG['hypnosis']}" alt="One Thing – Hypnosis album cover">
+    <div>
+      <div class="label">Debut album · Sept 4, 2026</div>
+      <h1 style="font-size:clamp(48px,8vw,110px)">Hypnosis</h1>
+      <div class="rank"><b>#3</b><span>Dubstep album<br>on Beatport</span></div>
+      <dl class="info-list">
+        <dt>Artist</dt><dd>One Thing</dd>
+        <dt>Genre</dt><dd>Dubstep</dd>
+        <dt>Released</dt><dd>September 4, 2026</dd>
+        <dt>Label</dt><dd>20k Leagues Records</dd>
+        <dt>Sounds like</dt><dd>Barely Alive, Zomboy, MUST DIE!</dd>
+      </dl>
+      <p class="note">I'm an indie dubstep artist. Please consider saving my album or adding it to your favorite playlist.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="label">Stream</div>
+    <h2>Listen everywhere</h2>
+    <div class="links">
+      <a {x(HYP_SPOTIFY)}>Spotify</a>
+      <a {x(HYP_APPLE)}>Apple Music</a>
+      <a {x(HYP_YT)}>YouTube Music</a>
+      <a {x(HYP_SC)}>SoundCloud</a>
+    </div>
+    <div class="embed-box" style="margin-top:28px">
+      <iframe height="452" loading="lazy" title="Hypnosis by One Thing on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/album/7vM3bdSDQ2LKIc8Do8xraT?theme=0"></iframe>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="label">Own it forever</div>
+    <h2>Buy Hypnosis</h2>
+    <div class="links" style="grid-template-columns:repeat(3,1fr);max-width:900px">
+      <a class="buy" {x(HYP_VINYL)}>Vinyl</a>
+      <a class="buy" {x(SP + "hypnosis-album-digital-download-wav")}>Download WAV – $10</a>
+      <a {x(HYP_BEATPORT)}>Beatport</a>
+    </div>
+  </div>
+</section>
+
+{BOOKING}''', ld=[ALBUM_LD])
+
+# ---------------------------------------------------------------- VIDEO
+page("/video/", "Video | One Thing – Dubstep DJ Sets & Clips",
+     "Watch One Thing DJ sets, clips and drops. Dubstep, riddim and tearout from Cincinnati, Ohio.",
+     f'''<section class="vhero">
+  <div class="wrap">
+    <div class="label">Video</div>
+    <h1>Watch <span>the wub</span></h1>
+    <p class="sub">DJ sets, studio sessions and drops from One Thing, the dubstep, riddim and tearout producer out of Cincinnati.</p>
+    <div class="feature">
+      {yt(f"https://www.youtube.com/embed/{DEMO_VIDEO}?rel=0", "One Thing 30-minute DJ set")}
+      <div class="feature-cap">
+        <div><span>Featured · 30 minutes</span><b>One Thing Live DJ Set</b></div>
+        <a class="btn acid" {x(YT + "?sub_confirmation=1")}>Subscribe on YouTube</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:64px 0"><div class="wrap">{QUOTES}</div></section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="label">YouTube</div><h2>All videos</h2></div>
+      <a class="btn" {x(YT + "/videos")}>Open channel</a>
+    </div>
+    <div class="feature" style="border-color:var(--line);box-shadow:none">
+      {yt(f"https://www.youtube.com/embed/videoseries?list={UPLOADS_PLAYLIST}&rel=0", "One Thing – all YouTube uploads")}
+      <div class="feature-cap"><div><span>Playlist</span><b>Use the playlist icon in the player to browse every upload</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><div><div class="label">Short-form</div><h2>TikTok &amp; Reels</h2></div></div>
+    <div class="social-grid">
+      <div class="tt">
+        <blockquote class="tiktok-embed" cite="{TT}" data-unique-id="broitsonething" data-embed-type="creator">
+          <section><a {x(TT)}>@broitsonething</a></section>
+        </blockquote>
+      </div>
+      <div class="side">
+        <div class="block">
+          <div class="label">Went viral</div>
+          <h3>Fondue remix</h3>
+          <p>One Thing's remix of SonReal's "Fondue" blew up on TikTok. Catch new drops, studio clips and previews there first.</p>
+          <div class="btns">
+            <a class="btn acid" {x(TT)}>Follow on TikTok</a>
+            <a class="btn" {x(SC + "/one-thing-fondue-remix")}>Hear Fondue</a>
+          </div>
+        </div>
+        <div class="block">
+          <div class="label">Instagram</div>
+          <h3>@broitsonething</h3>
+          <p>Reels, behind-the-scenes and release news.</p>
+          <div class="btns"><a class="btn" {x(IG)}>Follow on Instagram</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{BOOKING}''', extra_head='<script async src="https://www.tiktok.com/embed.js"></script>\n')
+
+# ---------------------------------------------------------------- PRESS KIT
+page("/presskit/", "Press Kit (EPK) | One Thing – Dubstep Producer & DJ",
+     "Electronic press kit for One Thing, Cincinnati dubstep producer and DJ. Bio, fast facts, music, video, press photos, logos and booking contact.",
+     f'''<section class="epk-hero">
+  <div class="wrap epk-grid">
+    <div>
+      <div class="label">Electronic press kit</div>
+      <h1 class="logo-h1"><img src="{IMG['logo']}" alt="One Thing"></h1>
+      <p class="kicker">Dubstep · Riddim · Tearout<br><em>Cincinnati, Ohio</em></p>
+      <div class="btns">
+        <a class="btn acid" href="{BOOK_MAIL}">Book One Thing</a>
+        <a class="btn" href="{PHOTO_ZIP}" download>Press photos (.zip)</a>
+        <a class="btn" href="{LOGO_ZIP}" download>Logos (.zip)</a>
+      </div>
+    </div>
+    <div class="portrait"><img src="{IMG['jacket']}" alt="One Thing, dubstep producer and DJ from Cincinnati"></div>
+  </div>
+</section>
+
+<section style="padding-top:0;border-top:none">
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact"><span>Debut album</span><b>Hypnosis</b><small>#3 · Beatport Dubstep Albums chart</small></div>
+      <div class="fact"><span>Viral moment</span><b>Fondue</b><small>SonReal remix that took off on TikTok</small></div>
+      <div class="fact"><span>Out now</span><b>IDFK &amp; Gummy</b><small>Gummy (One Thing Remix) · Digifits original</small></div>
+      <div class="fact"><span>Next drop</span><b>Surprise MF</b><small>Friday, December 4</small></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:64px 0"><div class="wrap">{QUOTES}</div></section>
+
+{SMF_REACTS}
+
+{REACTS}
+
+<section>
+  <div class="wrap bio-grid">
+    <div class="bio">
+      <div class="label">Bio</div>
+      <h2>Always comes back to the wub</h2>
+      <p>One Thing is the dubstep alter ego of Cincinnati producer and multi-instrumentalist Shawn Matthew Silvers.</p>
+      <p>The project refuses to sit still. It hops genres without warning, but it always lands back on dubstep. One Thing started releasing music in 2026 with the Jersey club tracks "Drill Type" and "If You Get List (VIP)" and the drum &amp; bass cut "Heartbreaker."</p>
+      <p>His debut album, <i>Hypnosis</i>, came out September 4 and climbed to #3 on Beatport's Dubstep Albums chart. His remix of SonReal's "Fondue" went viral on TikTok, and he followed with the single <i>IDFK</i> and <i>Gummy (One Thing Remix)</i>. His next single, <i>Surprise MF</i>, lands December 4.</p>
+    </div>
+    <aside class="quick">
+      <div class="label">Fast facts</div>
+      <dl>
+        <dt>Artist</dt><dd>One Thing</dd>
+        <dt>Real name</dt><dd>Shawn Matthew Silvers</dd>
+        <dt>Genres</dt><dd>Dubstep, Riddim, Tearout</dd>
+        <dt>Based in</dt><dd>Cincinnati, Ohio, USA</dd>
+        <dt>Label</dt><dd>20k Leagues Records</dd>
+        <dt>Booking</dt><dd><a href="{BOOK_MAIL}">{EMAIL}</a></dd>
+        <dt>Phone</dt><dd><a href="{PHONE_TEL}">+1 (513) 400-4720</a></dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="label">Listen &amp; watch</div><h2>Hear the set</h2></div>
+      <a class="btn" {x(SC)}>SoundCloud</a>
+    </div>
+    <div class="players">
+      <div class="player wide">
+        <span class="meta">Video · 30-minute demo set</span>
+        <h3>One Thing Live DJ Set</h3>
+        <p>What a One Thing set looks and sounds like.</p>
+        {yt(f"https://www.youtube.com/embed/{DEMO_VIDEO}", "One Thing 30-minute demo DJ set")}
+      </div>
+      <div class="player"><span class="meta">Audio demo</span><h3>Riddim Part 1</h3><p>Riddim demo mix.</p>{sc_player("riddim-part-1")}</div>
+      <div class="player"><span class="meta">Viral remix</span><h3>Fondue (One Thing Remix)</h3><p>The SonReal remix that blew up on TikTok.</p>{sc_player("one-thing-fondue-remix")}</div>
+      <div class="player wide">
+        <span class="meta">Debut album · #3 Beatport Dubstep Albums</span>
+        <h3>Hypnosis</h3><p>Stream the full album.</p>
+        <iframe height="352" loading="lazy" title="Hypnosis by One Thing on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/album/7vM3bdSDQ2LKIc8Do8xraT?theme=0" style="border-radius:12px"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="label">Press assets</div><h2>Photos &amp; logos</h2></div>
+      <a class="btn acid" href="{PHOTO_ZIP}" download>Download all photos</a>
+    </div>
+    <div class="photos">
+      <div class="photo"><img src="{IMG['jacket']}" alt="One Thing press photo – Leather jacket portrait" loading="lazy"><div class="cap">Leather jacket portrait<a href="{IMG['jacket']}" download>Download</a></div></div>
+      <div class="photo"><img src="{IMG['bw']}" alt="One Thing press photo – Black &amp; white portrait" loading="lazy"><div class="cap">Black &amp; white portrait<a href="{IMG['bw']}" download>Download</a></div></div>
+      <div class="photo"><img src="{IMG['profile']}" alt="One Thing press photo – Profile / avatar" loading="lazy"><div class="cap">Profile / avatar<a href="{IMG['profile']}" download>Download</a></div></div>
+      <div class="photo"><img src="{IMG['venice']}" alt="One Thing press photo – Venice" loading="lazy"><div class="cap">Venice<a href="{IMG['venice']}" download>Download</a></div></div>
+      <div class="photo"><img src="{IMG['chicago']}" alt="One Thing press photo – Chicago" loading="lazy"><div class="cap">Chicago<a href="{IMG['chicago']}" download>Download</a></div></div>
+      <div class="photo logo-tile" style="display:block"><div class="box"><img src="{IMG['logo']}" alt="One Thing full color logo" loading="lazy"></div><div class="cap">Logos (PNG + SVG)<a href="{LOGO_ZIP}" download>Download</a></div></div>
+    </div>
+  </div>
+</section>
+
+{BOOKING}''', ld=[ARTIST_LD])
+
+# ---------------------------------------------------------------- MERCH
+PRODUCTS = [  # (front image, back image or None, name, details, product url, price)
+    ("/images/merch/hoodie-front.webp", "/images/merch/hoodie-back.webp", "One Thing Hoodie", "Black · Logo front, hand back", SP + "one-thing-black-hoodie", "$45"),
+    ("/images/merch/tee-front.webp", "/images/merch/tee-back.webp", "One Thing Tee", "Black · Logo front, hand back", SP + "one-thing-black-tee", "$30"),
+    ("/images/merch/sticker-logo.webp", None, "One Thing Logo Sticker", "Kiss-cut · Vinyl", SP + "one-thing-kiss-cut-sticker", "$5.29"),
+]
+DIGITAL = [
+    ("/images/cover-hypnosis.jpg", None, "Hypnosis – Full Album", "Download · WAV", SP + "hypnosis-album-digital-download-wav", "$10"),
+    ("/images/cover-idfk.jpg", None, "IDFK", "Download · WAV + MP3", SP + "idfk-digital-download-wav-mp3", "$2"),
+    ("/images/cover-surprise-mf.jpg", None, "Surprise MF", "Download · WAV + MP3", SP + "surprise-mf-digital-download-wav-mp3", "$2"),
+]
+LOOKBOOK = [("hoodie-back-full","One Thing Hoodie, back"),("hoodie-front","One Thing Hoodie, front"),
+            ("tee-back-full","One Thing Tee, back"),("tee-front","One Thing Tee, front")]
+
+SHOP_LIVE = True
+shop_cta = (f'<a class="btn acid" {x(SHOP_URL)}>Shop the full store</a><a class="btn" href="#digital">Music downloads</a>' if SHOP_LIVE else
+            f'<a class="btn acid" {x(IG)}>Follow for the drop</a><a class="btn" {x(TT)}>TikTok</a>')
+shop_label = "Official store" if SHOP_LIVE else "Merch store · Coming soon"
+shop_sub = ("Hoodies, tees, stickers, downloads and vinyl. Merch is printed to order and shipped to you." if SHOP_LIVE else
+            "The new One Thing store is opening any minute. Hoodies, tees and stickers, printed to order. Follow along so you don't miss the drop.")
+def product(front, back, name, det, url, price, cover=False):
+    alt = det.replace("&amp;", "and")
+    cls = ' style="width:78%"' if cover else ""
+    imgs = f'<img class="front{" has-back" if back else ""}" src="{front}" alt="{name} – {alt}" loading="lazy"{cls}>'
+    if back:
+        imgs += f'<img class="back" src="{back}" alt="{name}, back" loading="lazy">'
+    return (f'<a class="product" {x(url)}><div class="shot">{imgs}</div>'
+            f'<div class="info"><span class="meta">{det}</span><h3>{name}</h3>'
+            f'<span class="go" style="display:flex;justify-content:space-between"><span>Buy now</span><span style="color:var(--acid)">{price}</span></span></div></a>')
+
+page("/merch/", "Shop | One Thing – Merch, Music Downloads & Vinyl",
+     "Official One Thing store: hoodies, tees, stickers, music downloads and Hypnosis on vinyl.",
+     f'''<section class="page-hero">
+  <div class="wrap">
+    <div class="label">{shop_label}</div>
+    <h1>Rep <span>the wub</span></h1>
+    <p class="sub">{shop_sub}</p>
+    <div class="btns">{shop_cta}</div>
+  </div>
+</section>
+
+<section style="padding-top:0;border-top:none" id="apparel">
+  <div class="wrap">
+    <div class="label">Apparel &amp; stickers</div>
+    <div class="merch-grid">
+      {"".join(product(*p) for p in PRODUCTS)}
+    </div>
+  </div>
+</section>
+
+<section id="digital">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="label">Music</div><h2>Download the music</h2></div>
+    </div>
+    <div class="merch-grid">
+      {"".join(product(*p, cover=True) for p in DIGITAL)}
+    </div>
+  </div>
+</section>
+
+<section id="vinyl">
+  <div class="wrap album-grid">
+    <a {x(HYP_VINYL)}><img src="{IMG['hypnosis']}" alt="Hypnosis on vinyl" loading="lazy"></a>
+    <div>
+      <div class="label">Vinyl</div>
+      <h2>Hypnosis on wax</h2>
+      <p class="copy" style="color:var(--muted);margin-top:16px;max-width:44ch">The debut album, pressed to order on vinyl.</p>
+      <div class="btns"><a class="btn acid" {x(HYP_VINYL)}>Order the vinyl</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="label">Lookbook</div>
+    <h2 style="margin-bottom:32px">Worn loud</h2>
+    <div class="lookbook">
+      {"".join(f'<img src="/images/lookbook/{f}.webp" alt="{a}" loading="lazy">' for f, a in LOOKBOOK)}
+    </div>
+  </div>
+</section>
+
+{BOOKING}''')
+
+# ---------------------------------------------------------------- old Wix shop URL -> /merch/
+old = OUT / "category/all-products/index.html"
+old.parent.mkdir(parents=True, exist_ok=True)
+old.write_text('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0; url=/merch/">'
+               '<link rel="canonical" href="https://www.broitsonething.com/merch/"><meta name="robots" content="noindex">'
+               '<title>Merch moved</title></head><body><a href="/merch/">Merch has moved here.</a></body></html>')
+
+# ---------------------------------------------------------------- 404
+page("/404.html", "Page not found | One Thing", "This page doesn't exist.",
+     '''<section class="page-hero center" style="padding:120px 0">
+  <div class="wrap">
+    <div class="label" style="justify-content:center">404</div>
+    <h1>Lost <span>the drop</span></h1>
+    <p class="sub" style="margin:16px auto 0">That page doesn't exist anymore. Try one of these instead.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn acid" href="/">Home</a><a class="btn" href="/music/">Music</a><a class="btn" href="/merch/">Merch</a><a class="btn" href="/presskit/">Press kit</a>
+    </div>
+  </div>
+</section>''', noindex=True)
+
+# ---------------------------------------------------------------- SEO + hosting files
+(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
+urls = ["/", "/music/", "/hypnosis/", "/video/", "/presskit/", "/merch/"]
+(OUT / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{DOMAIN}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+(OUT / "CNAME").write_text("www.broitsonething.com\n")
+(OUT / "files").mkdir(exist_ok=True)
+(OUT / "files/PUT-ZIPS-HERE.txt").write_text(
+    "Put these two files in this folder before publishing:\n"
+    "  One-Thing-Logo-Files.zip\n  One-Thing-Press-Photos.zip\n"
+    "Download them from your current press kit page on Wix before you switch the domain.\n")
+print("built", sorted(str(p.relative_to(OUT)) for p in OUT.rglob("*") if p.is_file()))
