@@ -76,6 +76,9 @@ def yt(src, title):
 NAV = [("/", "Home"), ("/music/", "Music"), ("/video/", "Video"),
        ("/presskit/", "Press Kit"), ("/merch/", "Shop")]
 
+SITE_LD = {"@context": "https://schema.org", "@type": "WebSite", "name": "One Thing",
+    "alternateName": ["One Thing Dubstep", "broitsonething"], "url": DOMAIN + "/"}
+
 ARTIST_LD = {
     "@context": "https://schema.org", "@type": "MusicGroup", "name": "One Thing",
     "url": DOMAIN + "/", "image": DOMAIN + "/images/one-thing-jacket.jpg", "logo": DOMAIN + "/images/one-thing-logo.png", "genre": ["Dubstep", "Riddim", "Tearout"],
@@ -99,6 +102,7 @@ def page(path, title, desc, body, ld=None, extra_head="", noindex=False):
 {'<meta name="robots" content="noindex">' if noindex else ''}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="One Thing">
+<meta name="application-name" content="One Thing">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
@@ -106,8 +110,11 @@ def page(path, title, desc, body, ld=None, extra_head="", noindex=False):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="{IMG['favicon']}">
-<link rel="apple-touch-icon" href="{IMG['favicon']}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/icon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta name="theme-color" content="#08080b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -246,7 +253,7 @@ QUOTES = '''<div class="quotes">
 
 # ---------------------------------------------------------------- HOME
 page("/", "One Thing | Dubstep Producer & DJ – Cincinnati",
-     "One Thing is a dubstep producer and DJ from Cincinnati, Ohio. IDFK and Gummy (One Thing Remix) out now. Hypnosis hit #3 on Beatport's dubstep albums chart.",
+     "One Thing is a dubstep & riddim producer and DJ from Cincinnati. New single Surprise MF out Dec 4. Hypnosis hit #3 on Beatport. Music, merch and booking.",
      f'''<header class="hero" id="top">
   <div class="wrap">
     <div class="hero-grid">
@@ -341,7 +348,7 @@ page("/", "One Thing | Dubstep Producer & DJ – Cincinnati",
     <h2 style="font-size:clamp(22px,3vw,30px)">One Thing – Dubstep Producer &amp; DJ from Cincinnati, Ohio</h2>
     <p class="note" style="max-width:80ch">One Thing is a dubstep producer and DJ based in Cincinnati, Ohio, making dubstep, riddim and tearout. His debut album <i>Hypnosis</i> reached #3 on Beatport's dubstep album chart and is available on all streaming platforms and on vinyl. His newest releases are the single <i>IDFK</i> and <i>Gummy (One Thing Remix)</i>, with <i>Surprise MF</i> dropping Friday, December 4. Releases are on 20k Leagues Records.</p>
   </div>
-</section>''', ld=[ARTIST_LD])
+</section>''', ld=[SITE_LD, ARTIST_LD])
 
 ALBUM_LD = {
     "@context": "https://schema.org", "@type": "MusicAlbum", "name": "Hypnosis",
@@ -422,8 +429,8 @@ _h.write_text('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equiv
               '<title>Hypnosis moved</title></head><body><a href="/music/">Hypnosis is on the Music page.</a></body></html>')
 
 # ---------------------------------------------------------------- VIDEO
-page("/video/", "Video | One Thing – Dubstep DJ Sets & Clips",
-     "Watch One Thing DJ sets, clips and drops. Dubstep, riddim and tearout from Cincinnati, Ohio.",
+page("/video/", "Video | One Thing – Riddim & Dubstep DJ Sets",
+     "Watch One Thing live: a 30-minute riddim DJ set, crowd clips and new drops. Dubstep, riddim and tearout from Cincinnati, Ohio.",
      f'''<section class="vhero">
   <div class="wrap">
     <div class="label">Video</div>
