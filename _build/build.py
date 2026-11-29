@@ -73,7 +73,7 @@ def yt(src, title):
     return (f'<div class="video"><iframe src="{src}" title="{title}" loading="lazy" '
             'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>')
 
-NAV = [("/", "Home"), ("/music/", "Music"), ("/hypnosis/", "Hypnosis"), ("/video/", "Video"),
+NAV = [("/", "Home"), ("/music/", "Music"), ("/video/", "Video"),
        ("/presskit/", "Press Kit"), ("/merch/", "Shop")]
 
 ARTIST_LD = {
@@ -204,7 +204,7 @@ PLAYLIST = f'''<section id="playlist">
   </div>
 </section>'''
 
-BOOKING = f'''<section class="booking" id="book">
+BOOKING = f'''<section class="booking drip" id="book">
   <div class="wrap">
     <div class="label" style="justify-content:center">Booking &amp; management</div>
     <h2>Book One Thing</h2>
@@ -274,7 +274,7 @@ page("/", "One Thing | Dubstep Producer & DJ – Cincinnati",
 
 {SMF_REACTS}
 
-<section id="music">
+<section id="music" class="drip">
   <div class="wrap">
     <div class="head">
       <div><div class="label">Releases</div><h2>Latest music</h2></div>
@@ -290,21 +290,22 @@ page("/", "One Thing | Dubstep Producer & DJ – Cincinnati",
 
 <section id="hypnosis">
   <div class="wrap album-grid">
-    <a href="/hypnosis/"><img src="{IMG['hypnosis']}" alt="One Thing – Hypnosis album cover" loading="lazy"></a>
+    <a {x(HYP_SPOTIFY)}><img src="{IMG['hypnosis']}" alt="One Thing – Hypnosis album cover" loading="lazy"></a>
     <div>
       <div class="label">The album</div>
       <h2>Hypnosis</h2>
       <div class="rank"><b>#3</b><span>Dubstep album<br>on Beatport</span></div>
       <p class="copy">The debut full-length from One Thing. Streaming everywhere, and on vinyl.</p>
       <div class="btns">
-        <a class="btn acid" href="/hypnosis/">Listen now</a>
+        <a class="btn acid" {x(HYP_SPOTIFY)}>Listen on Spotify</a>
+        <a class="btn" href="/merch/#digital">Buy the download</a>
         <a class="btn" {x(HYP_VINYL)}>Order vinyl</a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="mixes">
+<section id="mixes" class="drip">
   <div class="wrap">
     <div class="head">
       <div><div class="label">DJ mixes</div><h2>Mixes</h2></div>
@@ -318,7 +319,7 @@ page("/", "One Thing | Dubstep Producer & DJ – Cincinnati",
 
 {PLAYLIST}
 
-<section id="shop">
+<section id="shop" class="drip">
   <div class="wrap merch-feature">
     <div>
       <div class="label">Merch</div>
@@ -342,6 +343,14 @@ page("/", "One Thing | Dubstep Producer & DJ – Cincinnati",
   </div>
 </section>''', ld=[ARTIST_LD])
 
+ALBUM_LD = {
+    "@context": "https://schema.org", "@type": "MusicAlbum", "name": "Hypnosis",
+    "byArtist": {"@type": "MusicGroup", "name": "One Thing", "url": DOMAIN + "/"},
+    "datePublished": "2026-09-04", "genre": "Dubstep", "image": DOMAIN + IMG["hypnosis"],
+    "url": DOMAIN + "/music/", "recordLabel": "20k Leagues Records",
+    "sameAs": [HYP_SPOTIFY, HYP_APPLE, HYP_SC, HYP_BEATPORT],
+}
+
 # ---------------------------------------------------------------- MUSIC
 page("/music/", "Music | One Thing – Dubstep Producer & DJ",
      "Stream every One Thing release: IDFK, Gummy (One Thing Remix), the Hypnosis album, Fondue remix and DJ mixes. Dubstep, riddim and tearout from Cincinnati.",
@@ -364,7 +373,7 @@ page("/music/", "Music | One Thing – Dubstep Producer & DJ",
     <div class="head"><div><div class="label">Out now</div><h2>Releases</h2></div></div>
     <div class="grid">
       {"".join(RELEASES)}
-      {card("/hypnosis/", IMG["hypnosis"], "Hypnosis album cover", "Album · #3 Beatport Dubstep", "Hypnosis", "The debut album. Streaming and on vinyl.", go="Open", external=False)}
+      {card(HYP_SPOTIFY, IMG["hypnosis"], "Hypnosis album cover", "Album · #3 Beatport Dubstep", "Hypnosis", "The debut album. Streaming, download and vinyl.")}
       {card(SC + "/one-thing-fondue-remix", "/images/cover-fondue.jpg", "Fondue (One Thing Remix) cover art", "Remix · Viral on TikTok", "Fondue (One Thing Remix)", "The SonReal remix that blew up on TikTok.")}
       {card(SC + "/riddim-part-1", "/images/cover-riddim-part-1.jpg", "Riddim Part 1 cover art", "Riddim · SoundCloud", "Riddim Part 1", "Heavy riddim, free on SoundCloud.")}
     </div>
@@ -402,66 +411,15 @@ page("/music/", "Music | One Thing – Dubstep Producer & DJ",
   </div>
 </section>
 
-{BOOKING}''', ld=[ARTIST_LD])
+{BOOKING}''', ld=[ARTIST_LD, ALBUM_LD])
 
 # ---------------------------------------------------------------- HYPNOSIS
-ALBUM_LD = {
-    "@context": "https://schema.org", "@type": "MusicAlbum", "name": "Hypnosis",
-    "byArtist": {"@type": "MusicGroup", "name": "One Thing", "url": DOMAIN + "/"},
-    "datePublished": "2026-09-04", "genre": "Dubstep", "image": DOMAIN + IMG["hypnosis"],
-    "url": DOMAIN + "/hypnosis/", "recordLabel": "20k Leagues Records",
-    "sameAs": [HYP_SPOTIFY, HYP_APPLE, HYP_SC, HYP_BEATPORT],
-}
-page("/hypnosis/", "Hypnosis – One Thing | Debut Dubstep Album",
-     "Hypnosis, the debut dubstep album from One Thing. #3 on Beatport's dubstep albums chart. Stream on Spotify, Apple Music, YouTube and SoundCloud, or own it on vinyl.",
-     f'''<section class="page-hero">
-  <div class="wrap album-grid">
-    <img src="{IMG['hypnosis']}" alt="One Thing – Hypnosis album cover">
-    <div>
-      <div class="label">Debut album · Sept 4, 2026</div>
-      <h1 style="font-size:clamp(48px,8vw,110px)">Hypnosis</h1>
-      <div class="rank"><b>#3</b><span>Dubstep album<br>on Beatport</span></div>
-      <dl class="info-list">
-        <dt>Artist</dt><dd>One Thing</dd>
-        <dt>Genre</dt><dd>Dubstep</dd>
-        <dt>Released</dt><dd>September 4, 2026</dd>
-        <dt>Label</dt><dd>20k Leagues Records</dd>
-        <dt>Sounds like</dt><dd>Barely Alive, Zomboy, MUST DIE!</dd>
-      </dl>
-      <p class="note">I'm an indie dubstep artist. Please consider saving my album or adding it to your favorite playlist.</p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="label">Stream</div>
-    <h2>Listen everywhere</h2>
-    <div class="links">
-      <a {x(HYP_SPOTIFY)}>Spotify</a>
-      <a {x(HYP_APPLE)}>Apple Music</a>
-      <a {x(HYP_YT)}>YouTube Music</a>
-      <a {x(HYP_SC)}>SoundCloud</a>
-    </div>
-    <div class="embed-box" style="margin-top:28px">
-      <iframe height="452" loading="lazy" title="Hypnosis by One Thing on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/album/7vM3bdSDQ2LKIc8Do8xraT?theme=0"></iframe>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="label">Own it forever</div>
-    <h2>Buy Hypnosis</h2>
-    <div class="links" style="grid-template-columns:repeat(3,1fr);max-width:900px">
-      <a class="buy" {x(HYP_VINYL)}>Vinyl</a>
-      <a class="buy" {x(SP + "hypnosis-album-digital-download-wav")}>Download WAV – $10</a>
-      <a {x(HYP_BEATPORT)}>Beatport</a>
-    </div>
-  </div>
-</section>
-
-{BOOKING}''', ld=[ALBUM_LD])
+# old /hypnosis/ URL -> Music page
+_h = OUT / "hypnosis/index.html"
+_h.parent.mkdir(parents=True, exist_ok=True)
+_h.write_text('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0; url=/music/">'
+              '<link rel="canonical" href="https://www.broitsonething.com/music/"><meta name="robots" content="noindex">'
+              '<title>Hypnosis moved</title></head><body><a href="/music/">Hypnosis is on the Music page.</a></body></html>')
 
 # ---------------------------------------------------------------- VIDEO
 page("/video/", "Video | One Thing – Dubstep DJ Sets & Clips",
@@ -681,7 +639,7 @@ page("/merch/", "Shop | One Thing – Merch, Music Downloads & Vinyl",
   </div>
 </section>
 
-<section id="digital">
+<section id="digital" class="drip">
   <div class="wrap">
     <div class="head">
       <div><div class="label">Music</div><h2>Download the music</h2></div>
@@ -738,7 +696,7 @@ page("/404.html", "Page not found | One Thing", "This page doesn't exist.",
 
 # ---------------------------------------------------------------- SEO + hosting files
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
-urls = ["/", "/music/", "/hypnosis/", "/video/", "/presskit/", "/merch/"]
+urls = ["/", "/music/", "/video/", "/presskit/", "/merch/"]
 (OUT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{DOMAIN}{u}</loc></url>\n" for u in urls) + "</urlset>\n")

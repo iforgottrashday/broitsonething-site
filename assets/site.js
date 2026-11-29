@@ -45,3 +45,14 @@ document.querySelectorAll('[data-drop]').forEach(box => {
   }
   tick();
 });
+
+// Reveal sections as they scroll into view
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js');
+  const els = document.querySelectorAll('main > section:not(:first-child) .wrap');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+})();
