@@ -57,6 +57,7 @@ HYP_BEATPORT = "https://www.beatport.com/release/hypnosis/7367413"
 RIDDIM_SPOTIFY = "https://open.spotify.com/playlist/7IgwXTfnMsNa9rrYEqkp5e"
 RIDDIM_SC = "https://soundcloud.com/broitsonething/sets/riddim-for-djs"
 DEMO_VIDEO = "2RBPOCl12bA"
+GUMMY_VIZ = "m1q0_SgkY74"
 UPLOADS_PLAYLIST = "UUNtN4t3O-cPLLX4vUvR8xYw"
 LOGO_ZIP = "/files/One-Thing-Logo-Files.zip"
 PHOTO_ZIP = "/files/One-Thing-Press-Photos.zip"
@@ -430,7 +431,7 @@ _h.write_text('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equiv
 
 # ---------------------------------------------------------------- VIDEO
 page("/video/", "Video | One Thing – Riddim & Dubstep DJ Sets",
-     "Watch One Thing live: a 30-minute riddim DJ set, crowd clips and new drops. Dubstep, riddim and tearout from Cincinnati, Ohio.",
+     "Watch One Thing live: a 30-minute riddim DJ set, official visualizers like Gummy (One Thing Remix), crowd clips and new drops. Dubstep, riddim and tearout from Cincinnati, Ohio.",
      f'''<section class="vhero">
   <div class="wrap">
     <div class="label">Video</div>
@@ -447,6 +448,22 @@ page("/video/", "Video | One Thing – Riddim & Dubstep DJ Sets",
 </section>
 
 <section style="padding:64px 0"><div class="wrap">{QUOTES}</div></section>
+
+<section id="visualizers">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="label">Official visualizers</div><h2>Watch the drops</h2></div>
+      <a class="btn" {x(GUMMY)}>Stream Gummy</a>
+    </div>
+    <div class="feature">
+      {yt(f"https://www.youtube.com/embed/{GUMMY_VIZ}?rel=0", "Digifits - Gummy (One Thing Remix) official visualizer")}
+      <div class="feature-cap">
+        <div><span>Visualizer · Riddim</span><b>Digifits – Gummy (One Thing Remix)</b></div>
+        <a class="btn acid" {x(GUMMY)}>Listen on Spotify</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
