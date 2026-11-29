@@ -1,0 +1,4 @@
+Put these two files in this folder before publishing:
+  One-Thing-Logo-Files.zip
+  One-Thing-Press-Photos.zip
+Download them from your current press kit page on Wix before you switch the domain.
