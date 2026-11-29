@@ -2,10 +2,8 @@
 
 Do these in order. Keep Wix running until step 6 is done.
 
-## 1. Grab your press kit zips from Wix
-On your current press kit page, download **One Thing Logo Files.zip** and **One Thing Press Photos.zip**.
-Rename them `One-Thing-Logo-Files.zip` and `One-Thing-Press-Photos.zip` and put both in the `files` folder.
-(Delete `PUT-ZIPS-HERE.txt` after.)
+## 1. Press kit zips
+Already done. Both zips are in the `files` folder.
 
 ## 2. Put the site on GitHub
 1. Sign in to GitHub and create a new **public** repository, for example `broitsonething-site`.
@@ -43,7 +41,7 @@ Back in **Settings → Pages**, once the domain check passes, tick **Enforce HTT
 
 ## 7. Only then: Wix
 - The Merch page says "coming soon" until your Etsy shop is live.
-- Your images currently load from Wix's servers. **Don't delete the Wix site.** You can drop the paid plan, but keep the site until the images are moved into this repo.
+- Your logo and press photos are now hosted on the new site. Cover art and merch images still load from Wix, so **don't delete the Wix site** until those are moved too.
 
 ## Things still to swap in
 - Etsy shop link (Merch page)
