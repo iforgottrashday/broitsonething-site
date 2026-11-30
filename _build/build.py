@@ -174,7 +174,7 @@ RELEASES = [
     card(SC + "/01-everything-loaded", IMG["everything"], "Everything Loaded dubstep edit cover art", "Dubstep edit · SoundCloud", "Everything Loaded", "Free on SoundCloud."),
 ]
 MIXES = [
-    card(SC + "/riddim-part-1", "/images/cover-riddim-part-1.jpg", "Riddim Part 1 DJ mix cover art", "DJ mix · SoundCloud", "Riddim Part 1", go="Play"),
+    card(SC + "/riddim-part-1", "/images/cover-riddim-part-1.jpg", "Riddim Part 1 DJ mix cover art", "32 min · DJ mix", "Riddim Part 1", go="Play"),
     card(SC + "/october-2026-riddim-dj-mix", IMG["mix_oct"], "October 2026 Riddim DJ Mix cover", "20 min · Oct 2026", "October Riddim Mix", go="Play"),
     card(SC + "/wubsandwich", IMG["mix_wub"], "Wub Sandwich Mix cover", "34 min", "Wub Sandwich", go="Play"),
     card(SC + "/swampy-wubs-mix", IMG["mix_swamp"], "Swampy Wubs Mix cover", "59 min", "Swampy Wubs", go="Play"),
@@ -386,7 +386,7 @@ page("/music/", "Music | One Thing – Dubstep Producer & DJ",
       {"".join(RELEASES)}
       {card(HYP_SPOTIFY, IMG["hypnosis"], "Hypnosis album cover", "Album · #3 Beatport Dubstep", "Hypnosis", "The debut album. Streaming, download and vinyl.")}
       {card(SC + "/one-thing-fondue-remix", "/images/cover-fondue.jpg", "Fondue (One Thing Remix) cover art", "Remix · Viral on TikTok", "Fondue (One Thing Remix)", "The SonReal remix that blew up on TikTok.")}
-      {card(SC + "/riddim-part-1", "/images/cover-riddim-part-1.jpg", "Riddim Part 1 cover art", "DJ mix · SoundCloud", "Riddim Part 1", "Riddim DJ mix, free on SoundCloud.")}
+      {card(SC + "/riddim-part-1", "/images/cover-riddim-part-1.jpg", "Riddim Part 1 cover art", "32 min DJ mix · SoundCloud", "Riddim Part 1", "32-minute riddim DJ mix, free on SoundCloud.")}
     </div>
   </div>
 </section>
