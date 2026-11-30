@@ -635,9 +635,13 @@ page("/presskit/", "Press Kit (EPK) | One Thing – Dubstep Producer & DJ",
 {BOOKING}''', ld=[ARTIST_LD])
 
 # ---------------------------------------------------------------- MERCH
-PRODUCTS = [  # (front image, back image or None, name, details, product url, price)
+PRODUCTS = [  # (front image, back/hover image or None, name, details, product url, price)
+    # hat + beanie images are Fourthwall's own product renders (transparent), hotlinked from their CDN
     ("/images/merch/hoodie-front.webp", "/images/merch/hoodie-back.webp", "One Thing Hoodie", "Black · Logo front, hand back", SP + "one-thing-black-hoodie", "$45"),
     ("/images/merch/tee-front.webp", "/images/merch/tee-back.webp", "One Thing Tee", "Black · Logo front, hand back", SP + "one-thing-black-tee", "$30"),
+    ("https://imgproxy.fourthwall.dev/3RkaTkVf-Dno6kivB5pAc025WfGdUkwpFgYmx9fCr6Y/w:1920/sm:1/enc/9I_eIlPJYBHbiM5g/cWq08-wfAje2PR9h/OLm_0Htldl-aqWtx/3rxI_0ORxvXREWMh/ZuQz9kahaEXlBAl2/QIzinwnEEC6zHU9L/pVfQc6CfKe3nvqhW/yVpVgEz78Up44Y08/eGBiEZGrWVlU_Mvr/I8N07eOB6KqBWRmX/MnJzUd1oCYt28vUt/sMDErSqCKEq3qC2d/KVidBVlBZjKOuHwk/QTIGzS4TbhyjvXwW/xkrS3xOEQK4.jpg", "https://imgproxy.fourthwall.dev/R47PTGhpqdbNeiafp-CDw0K9bKPu3BgXIib-WNgvPQI/w:1920/sm:1/enc/1vK9Cd1_VS3ZTj3A/UxYqWbwR9mPvfMDI/8RCr1sAM71pSfjDf/CDC4f46_nnpMSHat/NzDtr2J860qa6pDE/RxMI1YS4WQdCxeBt/6O8N84xkucbOgL5q/XBbDafw0H6T1nVe0/a_yWP8MvIbScsyaL/ZHgb3axu2fWQe7YP/XL-_4ySiGhmnneBe/3MrL7T_xHESVDY6K/ljLMS6PqrsV4kRUm/6nLc6IlA2QbHWLIB/4a7SOB7bcQA.jpg", "One Thing Trucker Hat", "Black / grey mesh · Embroidered logo", SP + "one-thing-trucker-hat", "$32"),
+    ("https://imgproxy.fourthwall.dev/w-FKLzg0K14QsKr4sXw53YhMeCTYoS4BzYdYFdS4kOc/w:1920/sm:1/enc/u6jAFbZjVPQpxfn9/OSqh1QTSEqF6xEgp/5W2dk4kglI-sje4X/rGCNeiN3oQGhTtSv/AD1IA_t4yt4gC_FQ/TqEmhFlo4wFAuV4s/DiwtecKL0xkRS9SB/PYfQWE4Cq22mjpty/Yx-VKX6Gd_hNBqTZ/xHvQXU5iSzeS-SvG/6ZRoXbzBn6TM0Agu/FlLhTBh0aHTw3hWD/lsOXTeU_ecISze3o/GZYZDPatkpeW8qKY/BJSf4C31S9Q.jpg", "https://imgproxy.fourthwall.dev/CIngTifcpWi0oZQ4m3VWSKwpQQ65HoC9aBGUJzY-a-M/w:1920/sm:1/enc/SixRG3fJomt_v_px/qbB4KJyCUGPH36JI/ja0fMOdRIesNhuZC/LvbdKnZW_T1kokpw/SeXNzA7PtOVae5f-/tcaqwC0WyQy8E0ln/g4hd0bIlBDlWCzj2/xyiF7xlWF1qG0aTc/qsuE_r8-sNc9GfrH/qIeXIM45szkevkvk/CCBebhTy7AoE5oRA/G6xpBQqM5eo9Nspm/hfmUbMmJHoMugVtl/5ACN9ORG5XWSQyNT/5zfDQ9ODlko.jpg", "One Thing Beanie", "Black cuffed knit · Embroidered logo", SP + "one-thing-beanie", "$26"),
+    ("/images/merch/poster-surprise-mf.webp", None, "Surprise MF Poster", "Art print · Matte paper", SP + "surprise-mf-poster", "$15"),
     ("/images/merch/sticker-logo.webp", None, "One Thing Logo Sticker", "Kiss-cut · Vinyl", SP + "one-thing-kiss-cut-sticker", "$5.29"),
 ]
 DIGITAL = [
@@ -652,7 +656,7 @@ SHOP_LIVE = True
 shop_cta = (f'<a class="btn acid" {x(SHOP_URL)}>Shop the full store</a><a class="btn" href="#digital">Music downloads</a>' if SHOP_LIVE else
             f'<a class="btn acid" {x(IG)}>Follow for the drop</a><a class="btn" {x(TT)}>TikTok</a>')
 shop_label = "Official store" if SHOP_LIVE else "Merch store · Coming soon"
-shop_sub = ("Hoodies, tees, stickers, downloads and vinyl. Merch is printed to order and shipped to you." if SHOP_LIVE else
+shop_sub = ("Hoodies, tees, hats, beanies, posters, stickers, downloads and vinyl. Merch is printed to order and shipped to you." if SHOP_LIVE else
             "The new One Thing store is opening any minute. Hoodies, tees and stickers, printed to order. Follow along so you don't miss the drop.")
 def product(front, back, name, det, url, price, cover=False):
     alt = det.replace("&amp;", "and")
@@ -665,7 +669,7 @@ def product(front, back, name, det, url, price, cover=False):
             f'<span class="go" style="display:flex;justify-content:space-between"><span>Buy now</span><span style="color:var(--acid)">{price}</span></span></div></a>')
 
 page("/merch/", "Shop | One Thing – Merch, Music Downloads & Vinyl",
-     "Official One Thing store: hoodies, tees, stickers, music downloads and Hypnosis on vinyl.",
+     "Official One Thing store: hoodies, tees, trucker hats, beanies, posters, stickers, music downloads and Hypnosis on vinyl.",
      f'''<section class="page-hero">
   <div class="wrap">
     <div class="label">{shop_label}</div>
@@ -677,7 +681,7 @@ page("/merch/", "Shop | One Thing – Merch, Music Downloads & Vinyl",
 
 <section style="padding-top:0;border-top:none" id="apparel">
   <div class="wrap">
-    <div class="label">Apparel &amp; stickers</div>
+    <div class="label">Apparel, hats &amp; prints</div>
     <div class="merch-grid">
       {"".join(product(*p) for p in PRODUCTS)}
     </div>
