@@ -648,7 +648,7 @@ PRODUCTS = [  # (front image, back/hover image or None, name, details, product u
 DIGITAL = [
     ("/images/cover-hypnosis.jpg", None, "Hypnosis – Full Album", "Download · WAV", SP + "hypnosis-album-digital-download-wav", "$10"),
     ("/images/cover-idfk.jpg", None, "IDFK", "Download · WAV + MP3", SP + "idfk-digital-download-wav-mp3", "$2"),
-    ("/images/cover-surprise-mf.jpg", None, "Surprise MF", "Download · WAV + MP3", SP + "surprise-mf-digital-download-wav-mp3", "$2"),
+    ("/images/cover-surprise-mf.jpg", None, "Surprise MF", "Download · WAV + MP3", SP + "surprise-mf-digital-download-wav-mp3", "$2"),    ("/images/cover-gummy.jpg", None, "Gummy (One Thing Remix)", "Download · WAV + MP3", SP + "gummy-one-thing-remix-digital-download-wav-mp3", "$2"),
 ]
 LOOKBOOK = [("hoodie-back-full","One Thing Hoodie, back"),("hoodie-front","One Thing Hoodie, front"),
             ("tee-back-full","One Thing Tee, back"),("tee-front","One Thing Tee, front")]
