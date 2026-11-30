@@ -637,6 +637,7 @@ page("/presskit/", "Press Kit (EPK) | One Thing – Dubstep Producer & DJ",
 # ---------------------------------------------------------------- MERCH
 PRODUCTS = [  # (front image, back/hover image or None, name, details, product url, price)
     # hat + beanie images are Fourthwall's own product renders (transparent), hotlinked from their CDN
+    ("/images/merch/smf-tee-front.webp", "/images/merch/smf-tee-model.webp", "Surprise MF Tee", "Red · Face stencil front, hand back", SP + "surprise-mf-shirt", "$28"),
     ("/images/merch/hoodie-front.webp", "/images/merch/hoodie-back.webp", "One Thing Hoodie", "Black · Logo front, hand back", SP + "one-thing-black-hoodie", "$45"),
     ("/images/merch/tee-front.webp", "/images/merch/tee-back.webp", "One Thing Tee", "Black · Logo front, hand back", SP + "one-thing-black-tee", "$30"),
     ("https://imgproxy.fourthwall.dev/3RkaTkVf-Dno6kivB5pAc025WfGdUkwpFgYmx9fCr6Y/w:1920/sm:1/enc/9I_eIlPJYBHbiM5g/cWq08-wfAje2PR9h/OLm_0Htldl-aqWtx/3rxI_0ORxvXREWMh/ZuQz9kahaEXlBAl2/QIzinwnEEC6zHU9L/pVfQc6CfKe3nvqhW/yVpVgEz78Up44Y08/eGBiEZGrWVlU_Mvr/I8N07eOB6KqBWRmX/MnJzUd1oCYt28vUt/sMDErSqCKEq3qC2d/KVidBVlBZjKOuHwk/QTIGzS4TbhyjvXwW/xkrS3xOEQK4.jpg", "https://imgproxy.fourthwall.dev/R47PTGhpqdbNeiafp-CDw0K9bKPu3BgXIib-WNgvPQI/w:1920/sm:1/enc/1vK9Cd1_VS3ZTj3A/UxYqWbwR9mPvfMDI/8RCr1sAM71pSfjDf/CDC4f46_nnpMSHat/NzDtr2J860qa6pDE/RxMI1YS4WQdCxeBt/6O8N84xkucbOgL5q/XBbDafw0H6T1nVe0/a_yWP8MvIbScsyaL/ZHgb3axu2fWQe7YP/XL-_4ySiGhmnneBe/3MrL7T_xHESVDY6K/ljLMS6PqrsV4kRUm/6nLc6IlA2QbHWLIB/4a7SOB7bcQA.jpg", "One Thing Trucker Hat", "Black / grey mesh · Embroidered logo", SP + "one-thing-trucker-hat", "$32"),
@@ -656,7 +657,7 @@ SHOP_LIVE = True
 shop_cta = (f'<a class="btn acid" {x(SHOP_URL)}>Shop the full store</a><a class="btn" href="#digital">Music downloads</a>' if SHOP_LIVE else
             f'<a class="btn acid" {x(IG)}>Follow for the drop</a><a class="btn" {x(TT)}>TikTok</a>')
 shop_label = "Official store" if SHOP_LIVE else "Merch store · Coming soon"
-shop_sub = ("Hoodies, tees, hats, beanies, posters, stickers, downloads and vinyl. Merch is printed to order and shipped to you." if SHOP_LIVE else
+shop_sub = ("Hoodies, tees, the new Surprise MF shirt, hats, beanies, posters, stickers, downloads and vinyl. Merch is printed to order and shipped to you." if SHOP_LIVE else
             "The new One Thing store is opening any minute. Hoodies, tees and stickers, printed to order. Follow along so you don't miss the drop.")
 def product(front, back, name, det, url, price, cover=False):
     alt = det.replace("&amp;", "and")
