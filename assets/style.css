@@ -353,6 +353,7 @@
     .js .reveal{opacity:1;transform:none;transition:none}
   }
 
-.viz-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.viz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:24px}
 .viz-grid .feature-cap b{font-size:1rem}
 @media(max-width:860px){.viz-grid{grid-template-columns:1fr}}
+.viz-grid .feature-cap{flex-direction:column;align-items:flex-start;gap:14px}

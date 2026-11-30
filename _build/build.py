@@ -59,6 +59,7 @@ RIDDIM_SC = "https://soundcloud.com/broitsonething/sets/riddim-for-djs"
 DEMO_VIDEO = "2RBPOCl12bA"
 GUMMY_VIZ = "m1q0_SgkY74"
 FONDUE_VIZ = "44YSc-5Hrvw"
+SMF_VIZ = "tCkz0Q0ua3k"
 FONDUE_SC = SC + "/one-thing-fondue-remix"
 UPLOADS_PLAYLIST = "UUNtN4t3O-cPLLX4vUvR8xYw"
 LOGO_ZIP = "/files/One-Thing-Logo-Files.zip"
@@ -458,6 +459,15 @@ page("/video/", "Video | One Thing – Riddim & Dubstep DJ Sets",
       <a class="btn" {x(YT + "?sub_confirmation=1")}>Subscribe</a>
     </div>
     <div class="viz-grid">
+      <template data-after="{DROP_ISO}">
+      <div class="feature">
+        {yt(f"https://www.youtube.com/embed/{SMF_VIZ}?rel=0", "One Thing - Surprise MF official visualizer")}
+        <div class="feature-cap">
+          <div><span>Visualizer · New release</span><b>One Thing – Surprise MF</b></div>
+          <a class="btn acid" {x(PRESAVE_URL)}>Listen</a>
+        </div>
+      </div>
+      </template>
       <div class="feature">
         {yt(f"https://www.youtube.com/embed/{GUMMY_VIZ}?rel=0", "Digifits - Gummy (One Thing Remix) official visualizer")}
         <div class="feature-cap">

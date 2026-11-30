@@ -56,3 +56,8 @@ document.querySelectorAll('[data-drop]').forEach(box => {
   }, { rootMargin: '0px 0px -8% 0px' });
   els.forEach(el => { el.classList.add('reveal'); io.observe(el); });
 })();
+
+// Content that should only appear after a release date
+document.querySelectorAll('template[data-after]').forEach(t => {
+  if (Date.now() >= new Date(t.dataset.after).getTime()) t.replaceWith(t.content.cloneNode(true));
+});
