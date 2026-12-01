@@ -170,6 +170,7 @@ def card(href, img, alt, meta, title, text="", go="Listen", external=True):
       </a>'''
 
 RELEASES = [
+    card(SC + "/cliche", "/images/cover-cliche.jpg", "Cliche (One Thing Remix) cover art", "Remix · New", "Cliche<br>(One Thing Remix)", "Borgeous original, flipped into dubstep. Free on SoundCloud."),
     card(IDFK, IMG["idfk"], "IDFK cover art", "Single · Out now", "IDFK", "Spotify, Beatport and all platforms."),
     card(GUMMY, IMG["gummy"], "Gummy (One Thing Remix) cover art", "Remix · Out now", "Gummy<br>(One Thing Remix)", "Digifits original, remixed by One Thing."),
     card(SC + "/01-everything-loaded", IMG["everything"], "Everything Loaded dubstep edit cover art", "Dubstep edit · SoundCloud", "Everything Loaded", "Free on SoundCloud."),
@@ -293,7 +294,7 @@ page("/", "One Thing | Dubstep Producer & DJ – Cincinnati",
       <a class="btn" href="/music/">All music</a>
     </div>
     <div class="grid">
-      {"".join(RELEASES)}
+      {"".join(RELEASES[:3])}
     </div>
   </div>
 </section>
@@ -387,7 +388,6 @@ page("/music/", "Music | One Thing – Dubstep Producer & DJ",
       {"".join(RELEASES)}
       {card(HYP_SPOTIFY, IMG["hypnosis"], "Hypnosis album cover", "Album · #3 Beatport Dubstep", "Hypnosis", "The debut album. Streaming, download and vinyl.")}
       {card(SC + "/one-thing-fondue-remix", "/images/cover-fondue.jpg", "Fondue (One Thing Remix) cover art", "Remix · Fan favorite", "Fondue (One Thing Remix)", "The SonReal remix y'all keep asking for.")}
-      {card(SC + "/riddim-part-1", "/images/cover-riddim-part-1.jpg", "Riddim Part 1 cover art", "32 min DJ mix · SoundCloud", "Riddim Part 1", "32-minute riddim DJ mix, free on SoundCloud.")}
     </div>
   </div>
 </section>
@@ -473,7 +473,7 @@ page("/video/", "Video | One Thing – Riddim & Dubstep DJ Sets",
         {yt(f"https://www.youtube.com/embed/{CLICHE_VIZ}?rel=0", "Borgeous - Cliche (One Thing Remix) official visualizer")}
         <div class="feature-cap">
           <div><span>Visualizer · New remix</span><b>Borgeous – Cliche (One Thing Remix)</b></div>
-          <a class="btn acid" {x("https://youtu.be/" + CLICHE_VIZ)}>YouTube</a>
+          <a class="btn acid" {x(SC + "/cliche")}>SoundCloud</a>
         </div>
       </div>
       <div class="feature">
