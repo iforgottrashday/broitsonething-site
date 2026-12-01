@@ -32,7 +32,7 @@ IMG = {
 
 SPOTIFY = "https://open.spotify.com/artist/4Ao6fECZ6oGkJ9uabXRJIV"
 SC = "https://soundcloud.com/broitsonething"
-YT = "https://www.youtube.com/channel/UCy11bW6ANkGrl5IAhGNUMKw"
+YT = "https://www.youtube.com/@broitsonething"
 IG = "https://www.instagram.com/broitsonething"
 TT = "https://www.tiktok.com/@broitsonething"
 FB = "https://www.facebook.com/broitsonething"
@@ -62,7 +62,7 @@ FONDUE_VIZ = "44YSc-5Hrvw"
 SMF_VIZ = "tCkz0Q0ua3k"
 CLICHE_VIZ = "EpRDcS7sGss"
 FONDUE_SC = SC + "/one-thing-fondue-remix"
-UPLOADS_PLAYLIST = "UUy11bW6ANkGrl5IAhGNUMKw"
+UPLOADS_PLAYLIST = "UUy11bW6ANkGrI5IAhGNUMKw"
 LOGO_ZIP = "/files/One-Thing-Logo-Files.zip"
 PHOTO_ZIP = "/files/One-Thing-Press-Photos.zip"
 
