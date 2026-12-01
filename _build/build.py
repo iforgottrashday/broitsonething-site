@@ -385,7 +385,7 @@ page("/music/", "Music | One Thing – Dubstep Producer & DJ",
     <div class="grid">
       {"".join(RELEASES)}
       {card(HYP_SPOTIFY, IMG["hypnosis"], "Hypnosis album cover", "Album · #3 Beatport Dubstep", "Hypnosis", "The debut album. Streaming, download and vinyl.")}
-      {card(SC + "/one-thing-fondue-remix", "/images/cover-fondue.jpg", "Fondue (One Thing Remix) cover art", "Remix · Viral on TikTok", "Fondue (One Thing Remix)", "The SonReal remix that blew up on TikTok.")}
+      {card(SC + "/one-thing-fondue-remix", "/images/cover-fondue.jpg", "Fondue (One Thing Remix) cover art", "Remix · Fan favorite", "Fondue (One Thing Remix)", "The SonReal remix y'all keep asking for.")}
       {card(SC + "/riddim-part-1", "/images/cover-riddim-part-1.jpg", "Riddim Part 1 cover art", "32 min DJ mix · SoundCloud", "Riddim Part 1", "32-minute riddim DJ mix, free on SoundCloud.")}
     </div>
   </div>
@@ -478,7 +478,7 @@ page("/video/", "Video | One Thing – Riddim & Dubstep DJ Sets",
       <div class="feature">
         {yt(f"https://www.youtube.com/embed/{FONDUE_VIZ}?rel=0", "SonReal - Fondue (One Thing Remix) official visualizer")}
         <div class="feature-cap">
-          <div><span>Visualizer · Viral on TikTok</span><b>SonReal – Fondue (One Thing Remix)</b></div>
+          <div><span>Visualizer · Fan favorite</span><b>SonReal – Fondue (One Thing Remix)</b></div>
           <a class="btn acid" {x(FONDUE_SC)}>SoundCloud</a>
         </div>
       </div>
@@ -510,9 +510,9 @@ page("/video/", "Video | One Thing – Riddim & Dubstep DJ Sets",
       </div>
       <div class="side">
         <div class="block">
-          <div class="label">Went viral</div>
+          <div class="label">On TikTok</div>
           <h3>Fondue remix</h3>
-          <p>One Thing's remix of SonReal's "Fondue" blew up on TikTok. Catch new drops, studio clips and previews there first.</p>
+          <p>New drops, studio clips and previews of tracks like the "Fondue" remix land on TikTok first.</p>
           <div class="btns">
             <a class="btn acid" {x(TT)}>Follow on TikTok</a>
             <a class="btn" {x(SC + "/one-thing-fondue-remix")}>Hear Fondue</a>
@@ -554,7 +554,7 @@ page("/presskit/", "Press Kit (EPK) | One Thing – Dubstep Producer & DJ",
   <div class="wrap">
     <div class="facts">
       <div class="fact"><span>Debut album</span><b>Hypnosis</b><small>#3 · Beatport Dubstep Albums chart</small></div>
-      <div class="fact"><span>Viral moment</span><b>Fondue</b><small>SonReal remix that took off on TikTok</small></div>
+      <div class="fact"><span>Fan favorite</span><b>Fondue</b><small>SonReal remix fans keep asking for</small></div>
       <div class="fact"><span>Out now</span><b>IDFK &amp; Gummy</b><small>Gummy (One Thing Remix) · Digifits original</small></div>
       <div class="fact"><span>Next drop</span><b>Surprise MF</b><small>Friday, December 4</small></div>
     </div>
@@ -574,7 +574,7 @@ page("/presskit/", "Press Kit (EPK) | One Thing – Dubstep Producer & DJ",
       <h2>Always comes back to the wub</h2>
       <p>One Thing is the dubstep alter ego of Cincinnati producer and multi-instrumentalist Shawn Matthew Silvers.</p>
       <p>The project refuses to sit still. It hops genres without warning, but it always lands back on dubstep. One Thing started releasing music in 2026 with the Jersey club tracks "Drill Type" and "If You Get List (VIP)" and the drum &amp; bass cut "Heartbreaker."</p>
-      <p>His debut album, <i>Hypnosis</i>, came out September 4 and climbed to #3 on Beatport's Dubstep Albums chart. His remix of SonReal's "Fondue" went viral on TikTok, and he followed with the single <i>IDFK</i> and <i>Gummy (One Thing Remix)</i>. His next single, <i>Surprise MF</i>, lands December 4.</p>
+      <p>His debut album, <i>Hypnosis</i>, came out September 4 and climbed to #3 on Beatport's Dubstep Albums chart. His remix of SonReal's "Fondue" became a fan favorite, and he followed with the single <i>IDFK</i> and <i>Gummy (One Thing Remix)</i>. His next single, <i>Surprise MF</i>, lands December 4.</p>
     </div>
     <aside class="quick">
       <div class="label">Fast facts</div>
@@ -605,7 +605,7 @@ page("/presskit/", "Press Kit (EPK) | One Thing – Dubstep Producer & DJ",
         {yt(f"https://www.youtube.com/embed/{DEMO_VIDEO}", "One Thing 30-minute demo DJ set")}
       </div>
       <div class="player"><span class="meta">Audio demo</span><h3>Riddim Part 1</h3><p>Riddim demo mix.</p>{sc_player("riddim-part-1")}</div>
-      <div class="player"><span class="meta">Viral remix</span><h3>Fondue (One Thing Remix)</h3><p>The SonReal remix that blew up on TikTok.</p>{sc_player("one-thing-fondue-remix")}</div>
+      <div class="player"><span class="meta">Fan-favorite remix</span><h3>Fondue (One Thing Remix)</h3><p>The SonReal remix y'all keep asking for.</p>{sc_player("one-thing-fondue-remix")}</div>
       <div class="player wide">
         <span class="meta">Debut album · #3 Beatport Dubstep Albums</span>
         <h3>Hypnosis</h3><p>Stream the full album.</p>
