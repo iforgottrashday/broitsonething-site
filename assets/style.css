@@ -397,3 +397,7 @@
 .ot-join .entry__error:empty{display:none!important}
 .ot-join--big .ot-join__grid{grid-template-columns:1fr;max-width:620px}
 .ot-join--big .ot-join__pitch{display:none}
+.ot-join .progress-indicator__icon{width:1em;height:1em;fill:currentColor;margin-right:.5em;vertical-align:-.15em;animation:indicator-spin 1.3s linear infinite}
+.ot-join .sib-hide-loader-icon{display:none}
+.ot-join .sib-notification__icon{display:none}
+@keyframes indicator-spin{to{transform:rotate(360deg)}}
