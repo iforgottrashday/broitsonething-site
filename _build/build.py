@@ -112,13 +112,13 @@ def join_block(big=False):
   <div class="wrap ot-join__grid">
     <div class="ot-join__pitch">
       <div class="label">Fan list</div>
-      <h2>Get the drop <span class="acid-t">first</span></h2>
-      <p>New One Thing music, merch drops and shows, straight to your inbox (and your phone if you want). No spam.</p>
+      <h2>Get Fondue <span class="acid-t">free</span></h2>
+      <p>Join the fan list and get my SonReal Fondue remix as a free WAV download, the one y'all keep asking for. Plus new music, merch drops and shows first. No spam.</p>
     </div>
     <div class="sib-form ot-join__form">
       <div id="sib-form-container" class="sib-form-container">
         <div id="error-message" class="sib-form-message-panel"><div class="sib-form-message-panel__text sib-form-message-panel__text--center"><svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon"><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"/></svg><span class="sib-form-message-panel__inner-text">Something glitched. Try again in a sec.</span></div></div>
-        <div id="success-message" class="sib-form-message-panel"><div class="sib-form-message-panel__text sib-form-message-panel__text--center"><svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon"><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"/></svg><span class="sib-form-message-panel__inner-text">You're in. Watch for the next drop 🦍</span></div></div>
+        <div id="success-message" class="sib-form-message-panel"><div class="sib-form-message-panel__text sib-form-message-panel__text--center"><svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon"><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"/></svg><span class="sib-form-message-panel__inner-text">You're in. Check your inbox for the Fondue remix 🦍</span></div></div>
         <div id="sib-container" class="sib-container--large sib-container--vertical">
           <form id="sib-form" method="POST" action="{BREVO_ACTION}" data-type="subscription">
             <div class="sib-input sib-form-block"><div class="form__entry entry_block"><div class="form__label-row">
@@ -796,7 +796,7 @@ old.write_text('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equi
 
 # ---------------------------------------------------------------- 404
 page("/join/", "Join the fan list | One Thing", "Get new One Thing music, merch drops and shows first, by email or text.",
-     f"""<section class="page-hero"><div class="wrap"><div class="label">One Thing</div><h1>Don't miss <span>a drop</span></h1><p class="sub">New songs land every few days. Get them first, plus merch drops and show dates.</p></div></section>
+     f"""<section class="page-hero"><div class="wrap"><div class="label">One Thing</div><h1>Don't miss <span>a drop</span></h1><p class="sub">New tracks drop frequently. The fan list hears about them first, and you get my Fondue remix free when you join.</p></div></section>
 {join_block(big=True)}""", join=False)
 
 page("/404.html", "Page not found | One Thing", "This page doesn't exist.",
