@@ -114,6 +114,9 @@ def join_block(big=False):
       <div class="label">Fan list</div>
       <h2>Get Fondue <span class="acid-t">free</span></h2>
       <p>Join the fan list and get my SonReal Fondue remix as a free WAV download, the one y'all keep asking for. Plus new music, merch drops and shows first. No spam.</p>
+      <div class="ot-join__social"><span>Follow along</span>
+        <a class="ot-soc ot-soc--spot" {x(SPOTIFY)}>Spotify</a><a class="ot-soc" {x(TT)}>TikTok</a><a class="ot-soc" {x(IG)}>Instagram</a><a class="ot-soc" {x(YT)}>YouTube</a>
+      </div>
     </div>
     <div class="sib-form ot-join__form">
       <div id="sib-form-container" class="sib-form-container">

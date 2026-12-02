@@ -401,3 +401,9 @@
 .ot-join .sib-hide-loader-icon{display:none}
 .ot-join .sib-notification__icon{display:none}
 @keyframes indicator-spin{to{transform:rotate(360deg)}}
+.ot-join__social{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1.4rem}
+.ot-join__social span{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#8a8a96;margin-right:.3rem}
+.ot-soc{font-family:'Space Mono',monospace;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-decoration:none;border:1px solid #3a3a45;padding:.5rem .8rem;transition:border-color .2s,color .2s}
+.ot-soc:hover{border-color:#c6ff00;color:#c6ff00}
+.ot-soc--spot{background:#1ed760;border-color:#1ed760;color:#08080b}
+.ot-soc--spot:hover{background:#c6ff00;border-color:#c6ff00;color:#08080b}
