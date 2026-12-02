@@ -357,3 +357,33 @@
 .viz-grid .feature-cap b{font-size:1rem}
 @media(max-width:860px){.viz-grid{grid-template-columns:1fr}}
 .viz-grid .feature-cap{flex-direction:column;align-items:flex-start;gap:14px}
+
+/* ---------- fan signup band (Brevo form restyled) ---------- */
+.ot-join{background:radial-gradient(circle at 85% 30%,rgba(198,255,0,.10),transparent 45%),radial-gradient(circle at 5% 90%,rgba(255,43,214,.08),transparent 40%);border-top:1px solid var(--line)}
+.ot-join__grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.ot-join__pitch p{color:#b9b9c4;max-width:30em;margin-top:18px}
+.ot-join .acid-t{color:var(--acid)}
+.ot-join .sib-form{padding:0!important;background:transparent!important;text-align:left!important;font-family:var(--mono)!important}
+.ot-join #sib-container{background:transparent!important;border:0!important;padding:0!important;max-width:none!important}
+.ot-join .sib-form-block{padding:0 0 18px!important}
+.ot-join .entry__label{color:var(--text)!important;font-family:var(--mono)!important;font-size:12px!important;font-weight:700!important;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px!important;display:block}
+.ot-join .ot-opt{color:#8a8a96;letter-spacing:.06em;text-transform:none;font-weight:400}
+.ot-join .entry__label[data-required]:after{color:var(--acid)!important}
+.ot-join .input,.ot-join .entry__field{background:#111116!important;border-color:var(--line)!important;border-radius:0!important;color:var(--text)!important}
+.ot-join .entry__field{border:1px solid var(--line)!important}
+.ot-join .entry__field:focus-within{border-color:var(--acid)!important;box-shadow:0 0 0 2px rgba(198,255,0,.18)!important}
+.ot-join .input{font-family:var(--mono)!important;font-size:15px!important;padding:14px 12px!important;border:0!important;height:auto!important}
+.ot-join .input::placeholder{color:#6d6d78!important;font-family:var(--mono)!important}
+.ot-join select.input option{background:#111116;color:var(--text)}
+.ot-join .sib-sms-input{gap:8px}
+.ot-join .sib-sms-tooltip{display:none!important}
+.ot-join .ot-consent{color:#8a8a96!important;font-family:var(--mono)!important;font-size:11px!important;line-height:1.5;margin-top:8px;display:block}
+.ot-join .entry__error{font-family:var(--mono)!important;font-size:13px!important;color:#ffd1f4!important;background:rgba(255,43,214,.12)!important;border:1px solid var(--pink,#ff2bd6)!important;border-radius:0!important}
+.ot-join .sib-form-block__button{border-radius:0!important;font-family:var(--mono)!important;font-size:14px!important;letter-spacing:.14em;text-transform:uppercase;background:var(--acid)!important;color:#000!important;border:2px solid var(--acid)!important;padding:16px 30px!important;cursor:pointer}
+.ot-join .sib-form-block__button:hover{background:transparent!important;color:var(--acid)!important}
+.ot-join .sib-form-message-panel{font-family:var(--mono)!important;border-radius:0!important;max-width:none!important;margin-bottom:16px}
+.ot-join #success-message{background:rgba(198,255,0,.12)!important;border:1px solid var(--acid)!important;color:var(--acid)!important}
+.ot-join #error-message{background:rgba(255,43,214,.12)!important;border:1px solid #ff2bd6!important;color:#ffd1f4!important}
+.ot-join .sib-form-message-panel__inner-text{font-size:15px}
+.ot-join--big{border-top:0;padding-top:24px}
+@media(max-width:860px){.ot-join__grid{grid-template-columns:1fr;gap:28px}}

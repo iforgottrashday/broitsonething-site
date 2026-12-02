@@ -92,7 +92,59 @@ ARTIST_LD = {
     "email": EMAIL, "sameAs": [SPOTIFY, SC, YT, IG, TT, FB],
 }
 
-def page(path, title, desc, body, ld=None, extra_head="", noindex=False):
+
+# ---------- fan signup (Brevo form "One Thing Signup" -> list One Thing Fans) ----------
+BREVO_ACTION = "https://f2f508e6.sibforms.com/serve/MUIFANv1voK3oKm544PX34np6E9DbMDRlHha1EOp1J8QGLqpGGyS2flozYeR8FtimpF4zJX8GLRL4qspiaygu7IllTeLRyvGUOyx1f0JdoANl2y3PPLJJkVeiZhT7j4RgnatnrEEU75U_sDqsHCZO89OnV3zouPVFM_-VOC9HyP_vozSZonn-pJdyfxE7bGKuml84ui344R84f1v8w=="
+JOIN_HEAD = """<link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
+<style>:where(.sib-form-message-panel){display:none}</style>
+"""
+JOIN_SCRIPTS = """<script>
+window.REQUIRED_CODE_ERROR_MESSAGE='Please choose a country code';window.LOCALE='en';
+window.EMAIL_INVALID_MESSAGE=window.SMS_INVALID_MESSAGE=window.GENERIC_INVALID_MESSAGE=window.INVALID_NUMBER="That doesn't look right. Double-check your email or phone number.";
+window.REQUIRED_ERROR_MESSAGE="Drop your email here first.";window.INVALID_DATE="Please enter a valid date";window.REQUIRED_MULTISELECT_MESSAGE='Please select at least 1 option';
+window.translation={common:{selectedList:'{quantity} list selected',selectedLists:'{quantity} lists selected',selectedOption:'{quantity} selected',selectedOptions:'{quantity} selected'}};
+var AUTOHIDE=Boolean(0);
+</script>
+<script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
+"""
+def join_block(big=False):
+    return f"""<section class="ot-join{' ot-join--big' if big else ''}" id="join">
+  <div class="wrap ot-join__grid">
+    <div class="ot-join__pitch">
+      <div class="label">Fan list</div>
+      <h2>Get the drop <span class="acid-t">first</span></h2>
+      <p>New One Thing music, merch drops and shows, straight to your inbox (and your phone if you want). No spam.</p>
+    </div>
+    <div class="sib-form ot-join__form">
+      <div id="sib-form-container" class="sib-form-container">
+        <div id="error-message" class="sib-form-message-panel"><div class="sib-form-message-panel__text sib-form-message-panel__text--center"><span class="sib-form-message-panel__inner-text">Something glitched. Try again in a sec.</span></div></div>
+        <div id="success-message" class="sib-form-message-panel"><div class="sib-form-message-panel__text sib-form-message-panel__text--center"><span class="sib-form-message-panel__inner-text">You're in. Watch for the next drop 🦍</span></div></div>
+        <div id="sib-container" class="sib-container--large sib-container--vertical">
+          <form id="sib-form" method="POST" action="{BREVO_ACTION}" data-type="subscription">
+            <div class="sib-input sib-form-block"><div class="form__entry entry_block"><div class="form__label-row">
+              <label class="entry__label" for="EMAIL" data-required="*">Email</label>
+              <div class="entry__field"><input class="input" type="email" id="EMAIL" name="EMAIL" autocomplete="email" placeholder="you@email.com" data-required="true" required></div>
+            </div><label class="entry__error entry__error--primary"></label></div></div>
+            <div class="sib-sms-field sib-form-block"><div class="form__entry entry_block"><div class="form__label-row">
+              <label class="entry__label" for="SMS">Phone <span class="ot-opt">(optional, for drop alerts)</span></label>
+              <div class="sib-sms-input-wrapper"><div class="sib-sms-input" data-placeholder="Phone number" data-country-code="US" data-value="" data-attributename="SMS">
+                <div class="entry__field"><select class="input" name="SMS__COUNTRY_CODE"><option value="+1" selected>+1 US</option><option value="+1">+1 CA</option><option value="+52">+52 MX</option><option value="+44">+44 GB</option><option value="+353">+353 IE</option><option value="+61">+61 AU</option><option value="+64">+64 NZ</option><option value="+49">+49 DE</option><option value="+31">+31 NL</option><option value="+33">+33 FR</option><option value="+34">+34 ES</option><option value="+39">+39 IT</option><option value="+46">+46 SE</option><option value="+47">+47 NO</option><option value="+45">+45 DK</option><option value="+55">+55 BR</option><option value="+63">+63 PH</option><option value="+91">+91 IN</option><option value="+81">+81 JP</option><option value="+27">+27 ZA</option></select></div>
+                <div class="entry__field" style="width:100%"><input type="tel" class="input" id="SMS" name="SMS" autocomplete="tel-national" placeholder="Phone number"></div>
+              </div></div>
+            </div><label class="entry__error entry__error--primary"></label><label class="entry__error entry__error--secondary"></label>
+              <label class="entry__specification ot-consent">By entering your number, you agree to get text alerts from One Thing about new music and drops. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out.</label>
+            </div></div>
+            <div class="sib-form-block"><button class="sib-form-block__button sib-form-block__button-with-loader btn acid" form="sib-form" type="submit">I'm in</button></div>
+            <input type="text" name="email_address_check" value="" class="input--hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="locale" value="en">
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+def page(path, title, desc, body, ld=None, extra_head="", noindex=False, join=True):
     url = DOMAIN + path
     nav = "\n".join(f'<li><a href="{h}"{" class=\"active\" aria-current=\"page\"" if h == path else ""}>{t}</a></li>' for h, t in NAV)
     lds = "".join(f'<script type="application/ld+json">{json.dumps(d)}</script>\n' for d in (ld or []))
@@ -124,7 +176,7 @@ def page(path, title, desc, body, ld=None, extra_head="", noindex=False):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v={ASSET_V}">
-{lds}{extra_head}</head>
+{JOIN_HEAD}{lds}{extra_head}</head>
 <body>
 <nav>
   <div class="wrap">
@@ -139,6 +191,7 @@ def page(path, title, desc, body, ld=None, extra_head="", noindex=False):
 <main>
 {body}
 </main>
+{join_block() if join else ''}
 <footer>
   <div class="wrap">
     <div>
@@ -146,14 +199,14 @@ def page(path, title, desc, body, ld=None, extra_head="", noindex=False):
         <a {x(SPOTIFY)}>Spotify</a><a {x(SC)}>SoundCloud</a><a {x(YT)}>YouTube</a>
         <a {x(IG)}>Instagram</a><a {x(TT)}>TikTok</a><a {x(FB)}>Facebook</a>
       </div>
-      <p class="foot-contact">Booking &amp; management: <a href="{BOOK_MAIL}">{EMAIL}</a> · <a href="{PHONE_TEL}">{PHONE}</a></p>
+      <p class="foot-contact"><a href="/join/">Join the fan list</a> · Booking &amp; management: <a href="{BOOK_MAIL}">{EMAIL}</a> · <a href="{PHONE_TEL}">{PHONE}</a></p>
     </div>
     <img src="{IMG['logo']}" alt="" style="height:40px;width:auto">
     <small>© 2026 One Thing · 20k Leagues Records</small>
   </div>
 </footer>
 <script src="/assets/site.js?v={ASSET_V}"></script>
-</body>
+{JOIN_SCRIPTS}</body>
 </html>
 """
     f = OUT / path.lstrip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
@@ -741,6 +794,10 @@ old.write_text('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equi
                '<title>Merch moved</title></head><body><a href="/merch/">Merch has moved here.</a></body></html>')
 
 # ---------------------------------------------------------------- 404
+page("/join/", "Join the fan list | One Thing", "Get new One Thing music, merch drops and shows first, by email or text.",
+     f"""<section class="page-hero"><div class="wrap"><div class="label">One Thing</div><h1>Don't miss <span>a drop</span></h1><p class="sub">New songs land every few days. Get them first, plus merch drops and show dates.</p></div></section>
+{join_block(big=True)}""", join=False)
+
 page("/404.html", "Page not found | One Thing", "This page doesn't exist.",
      '''<section class="page-hero center" style="padding:120px 0">
   <div class="wrap">
