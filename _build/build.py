@@ -79,7 +79,7 @@ def yt(src, title):
             'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>')
 
 NAV = [("/", "Home"), ("/music/", "Music"), ("/video/", "Video"),
-       ("/presskit/", "Press Kit"), ("/merch/", "Shop")]
+       ("/presskit/", "Press Kit"), ("/merch/", "Shop"), ("/join/", "Join")]
 
 SITE_LD = {"@context": "https://schema.org", "@type": "WebSite", "name": "One Thing",
     "alternateName": ["One Thing Dubstep", "broitsonething"], "url": DOMAIN + "/"}
