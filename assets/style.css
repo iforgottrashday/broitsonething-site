@@ -387,3 +387,13 @@
 .ot-join .sib-form-message-panel__inner-text{font-size:15px}
 .ot-join--big{border-top:0;padding-top:24px}
 @media(max-width:860px){.ot-join__grid{grid-template-columns:1fr;gap:28px}}
+.ot-join .sib-sms-select__title,.ot-join .sib-sms-select__number-input,.ot-join .sib-sms-select__calling-code,.ot-join .sib-sms-select__phone-number{background:#111116!important;color:var(--text)!important;border-color:var(--line)!important;border-radius:0!important;font-family:var(--mono)!important}
+.ot-join .sib-sms-select__title,.ot-join .sib-sms-select__number-input{border:1px solid var(--line)!important}
+.ot-join .sib-sms-select__number-input:focus-within{border-color:var(--acid)!important}
+.ot-join .sib-sms-select__calling-code{color:#8a8a96!important;border-right:1px solid var(--line)!important}
+.ot-join .sib-sms-select__phone-number::placeholder{color:#6d6d78!important}
+.ot-join .sib-sms-select__number-input__overlay{background:none!important}
+.ot-join .sib-sms-select__label-text,.ot-join .sib-sms-select__title:after{color:var(--text)!important;border-top-color:var(--text)!important}
+.ot-join .entry__error:empty{display:none!important}
+.ot-join--big .ot-join__grid{grid-template-columns:1fr;max-width:620px}
+.ot-join--big .ot-join__pitch{display:none}
