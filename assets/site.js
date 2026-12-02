@@ -61,3 +61,8 @@ document.querySelectorAll('[data-drop]').forEach(box => {
 document.querySelectorAll('template[data-after]').forEach(t => {
   if (Date.now() >= new Date(t.dataset.after).getTime()) t.replaceWith(t.content.cloneNode(true));
 });
+
+// Content that should disappear on a release date
+document.querySelectorAll('[data-until]').forEach(el => {
+  if (Date.now() >= new Date(el.dataset.until).getTime()) el.remove();
+});

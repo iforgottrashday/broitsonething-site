@@ -323,7 +323,8 @@ page("/", "One Thing | Dubstep Producer & DJ – Cincinnati",
           <a class="btn acid" {x(SPOTIFY)}>Follow on Spotify</a>
           <a class="btn" {x(SC)}>SoundCloud</a>
         </div>
-        <p class="new">New single <a {x(IDFK)}>IDFK – out now</a></p>
+        <p class="new" data-until="{DROP_ISO}">New remix <a {x(SC + "/cliche")}>Cliche – out now</a></p>
+        <template data-after="{DROP_ISO}"><p class="new">New single <a {x(PRESAVE_URL)}>Surprise MF – out now</a></p></template>
       </div>
       <div class="hero-video">
         <span class="badge">Live</span>
