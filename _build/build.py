@@ -35,6 +35,7 @@ SC = "https://soundcloud.com/broitsonething"
 YT = "https://www.youtube.com/@broitsonething"
 IG = "https://www.instagram.com/broitsonething"
 TT = "https://www.tiktok.com/@broitsonething"
+TT_PINNED = "7701464530177494285"  # pinned TikTok shown on the video page
 FB = "https://www.facebook.com/broitsonething"
 EMAIL = "info@shawnmatthew.com"
 PHONE_TEL, PHONE = "tel:15134004720", "513-400-4720"
@@ -569,9 +570,7 @@ page("/video/", "Video | One Thing – Riddim & Dubstep DJ Sets",
     <div class="head"><div><div class="label">Short-form</div><h2>TikTok &amp; Reels</h2></div></div>
     <div class="social-grid">
       <div class="tt">
-        <blockquote class="tiktok-embed" cite="{TT}" data-unique-id="broitsonething" data-embed-type="creator">
-          <section><a {x(TT)}>@broitsonething</a></section>
-        </blockquote>
+        <div class="tt-player"><iframe src="https://www.tiktok.com/player/v1/{TT_PINNED}?music_info=1&amp;description=1&amp;rel=0" title="One Thing on TikTok" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe></div>
       </div>
       <div class="side">
         <div class="block">
@@ -594,7 +593,7 @@ page("/video/", "Video | One Thing – Riddim & Dubstep DJ Sets",
   </div>
 </section>
 
-{BOOKING}''', extra_head='<script async src="https://www.tiktok.com/embed.js"></script>\n')
+{BOOKING}''')
 
 # ---------------------------------------------------------------- PRESS KIT
 page("/presskit/", "Press Kit (EPK) | One Thing – Dubstep Producer & DJ",
