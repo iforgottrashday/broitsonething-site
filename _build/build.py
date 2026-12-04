@@ -45,6 +45,7 @@ BOOK_MAIL = f"mailto:{EMAIL}?subject=One%20Thing%20Booking%20Inquiry"
 SHOP_URL = "https://shop.broitsonething.com"
 SP = "https://shop.broitsonething.com/products/"
 PRESAVE_URL = "https://distrokid.com/hyperfollow/onething1/surprise-mf"
+SMF_SPOTIFY = "https://open.spotify.com/track/2XN13X6lu8sI5zwNmyiVwo"
 DROP_ISO = "2026-12-04T00:00:00-05:00"
 
 IDFK = "https://open.spotify.com/track/3NnJxuHOIrjuUmQeSTVJSX"
@@ -254,7 +255,7 @@ SOON = f'''<section class="soon" id="next">
       <h2>Surprise MF</h2>
       <div class="date">Friday, December 4 · 12AM</div>
       {COUNTDOWN}
-      <div class="btns"><a class="btn hot" {x(PRESAVE_URL)} data-drop-cta="{PRESAVE_URL}">Pre-save</a></div>
+      <div class="btns"><a class="btn hot" {x(PRESAVE_URL)} data-drop-cta="{SMF_SPOTIFY}">Pre-save</a></div>
     </div>
   </div>
 </section>'''
@@ -328,7 +329,7 @@ page("/", "One Thing | Dubstep Producer & DJ – Cincinnati",
           <a class="btn" {x(SC)}>SoundCloud</a>
         </div>
         <p class="new" data-until="{DROP_ISO}">New remix <a {x(SC + "/cliche")}>Cliche – out now</a></p>
-        <template data-after="{DROP_ISO}"><p class="new">New single <a {x(PRESAVE_URL)}>Surprise MF – out now</a></p></template>
+        <template data-after="{DROP_ISO}"><p class="new">New single <a {x(SMF_SPOTIFY)}>Surprise MF – out now</a></p></template>
       </div>
       <div class="hero-video">
         <span class="badge">Live</span>
@@ -523,7 +524,7 @@ page("/video/", "Video | One Thing – Riddim & Dubstep DJ Sets",
         {yt(f"https://www.youtube.com/embed/{SMF_VIZ}?rel=0", "One Thing - Surprise MF official visualizer")}
         <div class="feature-cap">
           <div><span>Visualizer · New release</span><b>One Thing – Surprise MF</b></div>
-          <a class="btn acid" {x(PRESAVE_URL)}>Listen</a>
+          <a class="btn acid" {x(SMF_SPOTIFY)}>Listen</a>
         </div>
       </div>
       </template>
