@@ -63,6 +63,7 @@ GUMMY_VIZ = "m1q0_SgkY74"
 FONDUE_VIZ = "44YSc-5Hrvw"
 SMF_VIZ = "tCkz0Q0ua3k"
 CLICHE_VIZ = "EpRDcS7sGss"
+RTB_VIZ = "-VtLvEfq9Ag"
 FONDUE_SC = SC + "/one-thing-fondue-remix"
 UPLOADS_PLAYLIST = "UUy11bW6ANkGrI5IAhGNUMKw"
 LOGO_ZIP = "/files/One-Thing-Logo-Files.zip"
@@ -228,7 +229,8 @@ def card(href, img, alt, meta, title, text="", go="Listen", external=True):
       </a>'''
 
 RELEASES = [
-    card(SC + "/cliche", "/images/cover-cliche.jpg", "Cliche (One Thing Remix) cover art", "Remix · New", "Cliche<br>(One Thing Remix)", "Borgeous original, flipped into dubstep. Free on SoundCloud."),
+    card(SC + "/rockthatbody", "/images/cover-rock-that-body.jpg", "Rock That Body (One Thing Remix) cover art", "Remix · New", "Rock That Body<br>(One Thing Remix)", "Black Eyed Peas, flipped into dubstep at 145. Free on SoundCloud."),
+    card(SC + "/cliche", "/images/cover-cliche.jpg", "Cliche (One Thing Remix) cover art", "Remix · Out now", "Cliche<br>(One Thing Remix)", "Borgeous original, flipped into dubstep. Free on SoundCloud."),
     card(IDFK, IMG["idfk"], "IDFK cover art", "Single · Out now", "IDFK", "Spotify, Beatport and all platforms."),
     card(GUMMY, IMG["gummy"], "Gummy (One Thing Remix) cover art", "Remix · Out now", "Gummy<br>(One Thing Remix)", "Digifits original, remixed by One Thing."),
     card(SC + "/01-everything-loaded", IMG["everything"], "Everything Loaded dubstep edit cover art", "Dubstep edit · SoundCloud", "Everything Loaded", "Free on SoundCloud."),
@@ -529,9 +531,16 @@ page("/video/", "Video | One Thing – Riddim & Dubstep DJ Sets",
       </div>
       </template>
       <div class="feature">
+        {yt(f"https://www.youtube.com/embed/{RTB_VIZ}?rel=0", "Black Eyed Peas - Rock That Body (One Thing Remix) official visualizer")}
+        <div class="feature-cap">
+          <div><span>Visualizer · New remix</span><b>Black Eyed Peas – Rock That Body (One Thing Remix)</b></div>
+          <a class="btn acid" {x(SC + "/rockthatbody")}>SoundCloud</a>
+        </div>
+      </div>
+      <div class="feature">
         {yt(f"https://www.youtube.com/embed/{CLICHE_VIZ}?rel=0", "Borgeous - Cliche (One Thing Remix) official visualizer")}
         <div class="feature-cap">
-          <div><span>Visualizer · New remix</span><b>Borgeous – Cliche (One Thing Remix)</b></div>
+          <div><span>Visualizer · Remix</span><b>Borgeous – Cliche (One Thing Remix)</b></div>
           <a class="btn acid" {x(SC + "/cliche")}>SoundCloud</a>
         </div>
       </div>
