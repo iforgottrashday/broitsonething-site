@@ -157,6 +157,13 @@ def page(path, title, desc, body, ld=None, extra_head="", noindex=False, join=Tr
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (Tag Manager container for One Thing) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M35S6GSV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
