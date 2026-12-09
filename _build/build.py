@@ -47,6 +47,8 @@ SP = "https://shop.broitsonething.com/products/"
 PRESAVE_URL = "https://distrokid.com/hyperfollow/onething1/surprise-mf"
 SMF_SPOTIFY = "https://open.spotify.com/track/2XN13X6lu8sI5zwNmyiVwo"
 DROP_ISO = "2026-12-04T00:00:00-05:00"
+GHOST_PRESAVE = "https://distrokid.com/hyperfollow/onething1/ghostify"
+GHOST_ISO = "2026-12-18T00:00:00-05:00"
 
 IDFK = "https://open.spotify.com/track/3NnJxuHOIrjuUmQeSTVJSX"
 GUMMY = "https://open.spotify.com/track/0lxn7jtNGoNomkbPOA1Sp9"
@@ -236,7 +238,8 @@ def card(href, img, alt, meta, title, text="", go="Listen", external=True):
       </a>'''
 
 RELEASES = [
-    card(SC + "/rockthatbody", "/images/cover-rock-that-body.jpg", "Rock That Body (One Thing Remix) cover art", "Remix · New", "Rock That Body<br>(One Thing Remix)", "Black Eyed Peas, flipped into dubstep at 145. Free on SoundCloud."),
+    card(GHOST_PRESAVE, "/images/cover-ghostify.jpg", "Ghostify cover art", "Single · Dec 18", "Ghostify", "New One Thing single. Pre-save it on Spotify now."),
+    card(SC + "/rockthatbody", "/images/cover-rock-that-body.jpg", "Rock That Body (One Thing Remix) cover art", "Remix · Out now", "Rock That Body<br>(One Thing Remix)", "Black Eyed Peas, flipped into dubstep at 145. Free on SoundCloud."),
     card(SC + "/cliche", "/images/cover-cliche.jpg", "Cliche (One Thing Remix) cover art", "Remix · Out now", "Cliche<br>(One Thing Remix)", "Borgeous original, flipped into dubstep. Free on SoundCloud."),
     card(IDFK, IMG["idfk"], "IDFK cover art", "Single · Out now", "IDFK", "Spotify, Beatport and all platforms."),
     card(GUMMY, IMG["gummy"], "Gummy (One Thing Remix) cover art", "Remix · Out now", "Gummy<br>(One Thing Remix)", "Digifits original, remixed by One Thing."),
@@ -249,7 +252,7 @@ MIXES = [
     card(SC + "/swampy-wubs-mix", IMG["mix_swamp"], "Swampy Wubs Mix cover", "59 min", "Swampy Wubs", go="Play"),
 ]
 
-COUNTDOWN = f'''<div class="count" data-drop="{DROP_ISO}" aria-live="polite">
+COUNTDOWN = f'''<div class="count" data-drop="{GHOST_ISO}" aria-live="polite">
         <div><b data-k="d">--</b><span>Days</span></div>
         <div><b data-k="h">--</b><span>Hours</span></div>
         <div><b data-k="m">--</b><span>Min</span></div>
@@ -258,13 +261,13 @@ COUNTDOWN = f'''<div class="count" data-drop="{DROP_ISO}" aria-live="polite">
 
 SOON = f'''<section class="soon" id="next">
   <div class="wrap soon-grid">
-    <img src="{IMG['surprise']}" alt="One Thing – Surprise MF single cover art">
+    <img src="/images/cover-ghostify.jpg" alt="One Thing – Ghostify single cover art">
     <div>
       <div class="label">Next drop</div>
-      <h2>Surprise MF</h2>
-      <div class="date">Friday, December 4 · 12AM</div>
+      <h2>Ghostify</h2>
+      <div class="date">Friday, December 18 · 12AM</div>
       {COUNTDOWN}
-      <div class="btns"><a class="btn hot" {x(PRESAVE_URL)} data-drop-cta="{SMF_SPOTIFY}">Pre-save</a></div>
+      <div class="btns"><a class="btn hot" {x(GHOST_PRESAVE)} data-drop-cta="{GHOST_PRESAVE}">Pre-save on Spotify</a></div>
     </div>
   </div>
 </section>'''
@@ -337,8 +340,8 @@ page("/", "One Thing | Dubstep Producer & DJ – Cincinnati",
           <a class="btn acid" {x(SPOTIFY)}>Follow on Spotify</a>
           <a class="btn" {x(SC)}>SoundCloud</a>
         </div>
-        <p class="new" data-until="{DROP_ISO}">New remix <a {x(SC + "/cliche")}>Cliche – out now</a></p>
-        <template data-after="{DROP_ISO}"><p class="new">New single <a {x(SMF_SPOTIFY)}>Surprise MF – out now</a></p></template>
+        <p class="new" data-until="{GHOST_ISO}">New single <a {x(GHOST_PRESAVE)}>Ghostify – pre-save, out Dec 18</a></p>
+        <template data-after="{GHOST_ISO}"><p class="new">New single <a {x(GHOST_PRESAVE)}>Ghostify – out now</a></p></template>
       </div>
       <div class="hero-video">
         <span class="badge">Live</span>
