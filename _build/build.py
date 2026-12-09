@@ -65,6 +65,7 @@ GUMMY_VIZ = "m1q0_SgkY74"
 FONDUE_VIZ = "44YSc-5Hrvw"
 SMF_VIZ = "tCkz0Q0ua3k"
 CLICHE_VIZ = "EpRDcS7sGss"
+GHOST_VIZ = "zN7tHCikMVM"
 RTB_VIZ = "7gpmnQZvRqQ"
 FONDUE_SC = SC + "/one-thing-fondue-remix"
 UPLOADS_PLAYLIST = "UUy11bW6ANkGrI5IAhGNUMKw"
@@ -531,6 +532,13 @@ page("/video/", "Video | One Thing – Riddim & Dubstep DJ Sets",
       <a class="btn" {x(YT + "?sub_confirmation=1")}>Subscribe</a>
     </div>
     <div class="viz-grid">
+      <div class="feature">
+        {yt(f"https://www.youtube.com/embed/{GHOST_VIZ}?rel=0", "One Thing - Ghostify official visualizer")}
+        <div class="feature-cap">
+          <div><span data-until="{GHOST_ISO}">Visualizer · Premieres Dec 18, 12AM</span><template data-after="{GHOST_ISO}"><span>Visualizer · New single</span></template><b>One Thing – Ghostify</b></div>
+          <a class="btn acid" {x(GHOST_PRESAVE)}>Pre-save</a>
+        </div>
+      </div>
       <template data-after="{DROP_ISO}">
       <div class="feature">
         {yt(f"https://www.youtube.com/embed/{SMF_VIZ}?rel=0", "One Thing - Surprise MF official visualizer")}
