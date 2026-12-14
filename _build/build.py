@@ -658,8 +658,10 @@ page("/presskit/", "Press Kit (EPK) | One Thing – Dubstep Producer & DJ",
     <div class="facts">
       <div class="fact"><span>Debut album</span><b>Hypnosis</b><small>#3 · Beatport Dubstep Albums chart</small></div>
       <div class="fact"><span>Fan favorite</span><b>Fondue</b><small>SonReal remix fans keep asking for</small></div>
-      <div class="fact"><span>Out now</span><b>IDFK &amp; Gummy</b><small>Gummy (One Thing Remix) · Digifits original</small></div>
-      <div class="fact"><span>Next drop</span><b>Surprise MF</b><small>Friday, December 4</small></div>
+      <div class="fact" data-until="{GHOST_ISO}"><span>Latest release</span><b>Surprise MF</b><small>Single · out now (Dec 4)</small></div>
+      <div class="fact" data-until="{GHOST_ISO}"><span>Next drop</span><b><a {x(GHOST_PRESAVE)}>Ghostify</a></b><small>Single · Friday, December 18 · pre-save now</small></div>
+      <template data-after="{GHOST_ISO}"><div class="fact"><span>Latest release</span><b><a {x(GHOST_PRESAVE)}>Ghostify</a></b><small>Single · out now (Dec 18)</small></div></template>
+      <template data-after="{GHOST_ISO}"><div class="fact"><span>Also new</span><b>Surprise MF</b><small>Single · Dec 4</small></div></template>
     </div>
   </div>
 </section>
@@ -677,7 +679,7 @@ page("/presskit/", "Press Kit (EPK) | One Thing – Dubstep Producer & DJ",
       <h2>Always comes back to the wub</h2>
       <p>One Thing is the dubstep alter ego of Cincinnati producer and multi-instrumentalist Shawn Matthew Silvers.</p>
       <p>The project refuses to sit still. It hops genres without warning, but it always lands back on dubstep. One Thing started releasing music in 2026 with the Jersey club tracks "Drill Type" and "If You Get List (VIP)" and the drum &amp; bass cut "Heartbreaker."</p>
-      <p>His debut album, <i>Hypnosis</i>, came out September 4 and climbed to #3 on Beatport's Dubstep Albums chart. His remix of SonReal's "Fondue" became a fan favorite, and he followed with the single <i>IDFK</i> and <i>Gummy (One Thing Remix)</i>. His next single, <i>Surprise MF</i>, lands December 4.</p>
+      <p>His debut album, <i>Hypnosis</i>, came out September 4 and climbed to #3 on Beatport's Dubstep Albums chart. His remix of SonReal's "Fondue" became a fan favorite, and he followed with the single <i>IDFK</i> and <i>Gummy (One Thing Remix)</i>. His latest single, <i>Surprise MF</i>, came out December 4, and his next one, <i>Ghostify</i>, drops December 18.</p>
     </div>
     <aside class="quick">
       <div class="label">Fast facts</div>
