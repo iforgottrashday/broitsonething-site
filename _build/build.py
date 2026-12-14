@@ -67,6 +67,7 @@ SMF_VIZ = "tCkz0Q0ua3k"
 CLICHE_VIZ = "EpRDcS7sGss"
 GHOST_VIZ = "zN7tHCikMVM"
 RTB_VIZ = "7gpmnQZvRqQ"
+RP2_MIX = "ijeubEKpmjM"
 FONDUE_SC = SC + "/one-thing-fondue-remix"
 UPLOADS_PLAYLIST = "UUy11bW6ANkGrI5IAhGNUMKw"
 LOGO_ZIP = "/files/One-Thing-Logo-Files.zip"
@@ -507,16 +508,16 @@ _h.write_text('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equiv
 
 # ---------------------------------------------------------------- VIDEO
 page("/video/", "Video | One Thing – Riddim & Dubstep DJ Sets",
-     "Watch One Thing live: a 30-minute riddim DJ set, official visualizers for Gummy and Fondue (One Thing Remix), crowd clips and new drops. Dubstep, riddim and tearout from Cincinnati, Ohio.",
+     "Watch One Thing: the 34-minute Riddim Part 2 mix, a 30-minute live DJ set, official visualizers for Gummy and Fondue (One Thing Remix), crowd clips and new drops. Dubstep, riddim and tearout from Cincinnati, Ohio.",
      f'''<section class="vhero">
   <div class="wrap">
     <div class="label">Video</div>
     <h1>Watch <span>the wub</span></h1>
     <p class="sub">DJ sets, studio sessions and drops from One Thing, the dubstep, riddim and tearout producer out of Cincinnati.</p>
     <div class="feature">
-      {yt(f"https://www.youtube.com/embed/{DEMO_VIDEO}?rel=0", "One Thing 30-minute DJ set")}
+      {yt(f"https://www.youtube.com/embed/{RP2_MIX}?rel=0", "One Thing - Riddim Part 2 (34 minute riddim mix)")}
       <div class="feature-cap">
-        <div><span>Featured · 30 minutes</span><b>One Thing Live DJ Set</b></div>
+        <div><span>New mix · 34 minutes · 33 tracks</span><b>One Thing – Riddim Part 2</b></div>
         <a class="btn acid" {x(YT + "?sub_confirmation=1")}>Subscribe on YouTube</a>
       </div>
     </div>
@@ -567,6 +568,13 @@ page("/video/", "Video | One Thing – Riddim & Dubstep DJ Sets",
         <div class="feature-cap">
           <div><span>Visualizer · Riddim</span><b>Digifits – Gummy (One Thing Remix)</b></div>
           <a class="btn acid" {x(GUMMY)}>Spotify</a>
+        </div>
+      </div>
+      <div class="feature">
+        {yt(f"https://www.youtube.com/embed/{DEMO_VIDEO}?rel=0", "One Thing 30-minute DJ set")}
+        <div class="feature-cap">
+          <div><span>DJ set · 30 minutes</span><b>One Thing Live DJ Set</b></div>
+          <a class="btn acid" {x(YT + "?sub_confirmation=1")}>Subscribe</a>
         </div>
       </div>
       <div class="feature">
