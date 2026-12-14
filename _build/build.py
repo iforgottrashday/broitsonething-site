@@ -750,7 +750,6 @@ PRODUCTS = [  # (front image, hover image or None, name, details, product url, p
     (M+"trucker-front-clean.webp", M+"trucker-model.webp", "One Thing Trucker Hat", "Black / grey mesh · Embroidered hand", SP + "one-thing-trucker-hat", "$32"),
     (M+"beanie-front-clean.webp", M+"beanie-model.webp", "One Thing Beanie", "Black cuffed knit · Embroidered hand", SP + "one-thing-beanie", "$26"),
     ("/images/merch/poster-surprise-mf.webp", None, "Surprise MF Poster", "Art print · Matte paper", SP + "surprise-mf-poster", "$15"),
-    ("/images/merch/sticker-logo.webp", None, "One Thing Logo Sticker", "Kiss-cut · Vinyl", SP + "one-thing-kiss-cut-sticker", "$5"),
 ]
 DIGITAL = [
     ("/images/cover-hypnosis.jpg", None, "Hypnosis – Full Album", "Download · WAV", SP + "hypnosis-album-digital-download-wav", "$10"),
@@ -766,7 +765,7 @@ SHOP_LIVE = True
 shop_cta = (f'<a class="btn acid" {x(SHOP_URL)}>Shop the full store</a><a class="btn" href="#digital">Music downloads</a>' if SHOP_LIVE else
             f'<a class="btn acid" {x(IG)}>Follow for the drop</a><a class="btn" {x(TT)}>TikTok</a>')
 shop_label = "Official store" if SHOP_LIVE else "Merch store · Coming soon"
-shop_sub = ("The new Nebula hockey jersey, hoodies, tees, the Surprise MF and Pop Art shirts, hats, beanies, posters, stickers, downloads and vinyl. Merch is printed to order and shipped to you." if SHOP_LIVE else
+shop_sub = ("The new Nebula hockey jersey, hoodies, tees, the Surprise MF and Pop Art shirts, hats, beanies, posters, downloads and vinyl. Merch is printed to order and shipped to you." if SHOP_LIVE else
             "The new One Thing store is opening any minute. Hoodies, tees and stickers, printed to order. Follow along so you don't miss the drop.")
 def product(front, back, name, det, url, price, cover=False):
     alt = det.replace("&amp;", "and")
@@ -780,7 +779,7 @@ def product(front, back, name, det, url, price, cover=False):
             f'<span class="go" style="display:flex;justify-content:space-between"><span>Buy now</span><span style="color:var(--acid)">{price}</span></span></div></a>')
 
 page("/merch/", "Shop | One Thing – Merch, Music Downloads & Vinyl",
-     "Official One Thing store: hoodies, tees, trucker hats, beanies, posters, stickers, music downloads and Hypnosis on vinyl.",
+     "Official One Thing store: hoodies, tees, trucker hats, beanies, posters, music downloads and Hypnosis on vinyl.",
      f'''<section class="page-hero">
   <div class="wrap">
     <div class="label">{shop_label}</div>
