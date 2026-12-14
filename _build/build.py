@@ -248,6 +248,7 @@ RELEASES = [
     card(SC + "/01-everything-loaded", IMG["everything"], "Everything Loaded dubstep edit cover art", "Dubstep edit · SoundCloud", "Everything Loaded", "Free on SoundCloud."),
 ]
 MIXES = [
+    card(SC + "/one-thing-riddim-part-2-dj-mix", "/images/cover-riddim-part-2.jpg", "Riddim Part 2 DJ mix cover art", "34 min · New mix", "Riddim Part 2", go="Play"),
     card(SC + "/riddim-part-1", "/images/cover-riddim-part-1.jpg", "Riddim Part 1 DJ mix cover art", "32 min · DJ mix", "Riddim Part 1", go="Play"),
     card(SC + "/october-2026-riddim-dj-mix", IMG["mix_oct"], "October 2026 Riddim DJ Mix cover", "20 min · Oct 2026", "October Riddim Mix", go="Play"),
     card(SC + "/wubsandwich", IMG["mix_wub"], "Wub Sandwich Mix cover", "34 min", "Wub Sandwich", go="Play"),
@@ -342,6 +343,7 @@ page("/", "One Thing | Dubstep Producer & DJ – Cincinnati",
           <a class="btn acid" {x(SPOTIFY)}>Follow on Spotify</a>
           <a class="btn" {x(SC)}>SoundCloud</a>
         </div>
+        <p class="new">New mix <a {x(SC + "/one-thing-riddim-part-2-dj-mix")}>Riddim Part 2 – 34 min, out now</a></p>
         <p class="new" data-until="{GHOST_ISO}">New single <a {x(GHOST_PRESAVE)}>Ghostify – pre-save, out Dec 18</a></p>
         <template data-after="{GHOST_ISO}"><p class="new">New single <a {x(GHOST_PRESAVE)}>Ghostify – out now</a></p></template>
       </div>
@@ -398,7 +400,7 @@ page("/", "One Thing | Dubstep Producer & DJ – Cincinnati",
       <a class="btn" {x(SC)}>Follow on SoundCloud</a>
     </div>
     <div class="grid four">
-      {"".join(MIXES)}
+      {"".join(MIXES[:4])}
     </div>
   </div>
 </section>
@@ -491,7 +493,7 @@ page("/music/", "Music | One Thing – Dubstep Producer & DJ",
       <a class="btn" {x(SC)}>All mixes on SoundCloud</a>
     </div>
     <div class="grid four">
-      {"".join(MIXES)}
+      {"".join(MIXES[:4])}
     </div>
   </div>
 </section>
