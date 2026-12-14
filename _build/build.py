@@ -413,12 +413,12 @@ page("/", "One Thing | Dubstep Producer & DJ – Cincinnati",
     <div>
       <div class="label">Merch</div>
       <h2>Rep the wub</h2>
-      <p class="copy" style="color:var(--muted);margin-top:16px;max-width:44ch">Hoodies and tees with the logo up front and the hand on the back, trucker hats, beanies, the Surprise MF poster, stickers, music downloads and vinyl. The store is open.</p>
-      <div class="btns"><a class="btn acid" href="/merch/">Shop now</a></div>
+      <p class="copy" style="color:var(--muted);margin-top:16px;max-width:44ch">New drop: the Nebula hockey jersey. Acid green and hot pink space print, rave checker shoulders, the logo up front and ONE THING 1 on the back. Plus hoodies, tees, trucker hats, beanies, the Surprise MF poster, downloads and vinyl.</p>
+      <div class="btns"><a class="btn acid" {x(SP + "one-thing-nebula-hockey-jersey")}>Get the jersey</a><a class="btn" href="/merch/">Shop all merch</a></div>
     </div>
     <div class="pair">
-      <a class="product" href="/merch/"><div class="shot"><img src="{IMG['hoodie']}" alt="One Thing hoodie, back" loading="lazy"></div></a>
-      <a class="product" href="/merch/"><div class="shot"><img src="{IMG['tee_red']}" alt="One Thing tee, front" loading="lazy"></div></a>
+      <a class="product" {x(SP + "one-thing-nebula-hockey-jersey")}><div class="shot"><img class="fill" src="/images/merch/v2/jersey-front.webp" alt="One Thing Nebula Hockey Jersey, front" loading="lazy"></div></a>
+      <a class="product" {x(SP + "one-thing-nebula-hockey-jersey")}><div class="shot"><img class="fill" src="/images/merch/v2/jersey-back.webp" alt="One Thing Nebula Hockey Jersey, back with ONE THING 1" loading="lazy"></div></a>
     </div>
   </div>
 </section>
@@ -739,14 +739,16 @@ page("/presskit/", "Press Kit (EPK) | One Thing – Dubstep Producer & DJ",
 {BOOKING}''', ld=[ARTIST_LD])
 
 # ---------------------------------------------------------------- MERCH
-PRODUCTS = [  # (front image, back/hover image or None, name, details, product url, price)
-    # apparel images are Fourthwall's own product photos, hotlinked from their CDN (update from the store gallery when designs change)
-    ("https://imgproxy.fourthwall.dev/ZKt6UJcpbB4Jud2QB9WmBtMQAJB355NCneoetsB2Xpk/w:1920/sm:1/enc/pm-LTlP9SFm33BiO/DZ7937haR1xjiK1y/Ikc8o8768NIjHVe1/-5oeSoSJT4WDGHjc/ektP2Alx8ofnY3St/BLxUZWgBuujMoJdG/S4sSVFXnFmgCYFkJ/IicYSXDy2CPOEp3Q/o7DzN7obLZGGFmJP/qeq06XSRPlzG1_T8/B6aMT0WTL-Ozsuu0/oIKx5ikTagQrtxTC/HTdzoV3XhFj7RyeL/dH4KyaH20WL-j605/XoTyVHcR3tA.jpg", "https://imgproxy.fourthwall.dev/kxqaP7ZsDl0hM9seiZPkVXQi9g4LuErQGxveJWenNLE/w:1920/sm:1/enc/N_dipiQsXJurA_W_/OiQqI1bJ7VhJ-Afc/83FRJvtQVDYt0a_3/6HBENqzce3xw5bk-/F7MPyL2nnS9MeNqT/nx4wq6bumRa-YoRJ/DPJD3bJyllReyozG/MmsdaERhwsv0rJw4/h41fJOI5gePLv71l/kfwL4-u9DwQhD1AC/RFkXLD4tu4np8gTM/N1V2vTX5m9HW20mK/XLsKjIL-EiAIE5wK/OMUSHeJ0cqJy8fIr/q28fqsh0YPg.jpg", "Surprise MF Tee", "Red · Face stencil front, hand on upper back", SP + "surprise-mf-shirt", "$28"),
-    ("https://imgproxy.fourthwall.dev/x2esa4LWC6SG32Fr795KughOJ5W-lOX8HPO-86AMNdw/w:1920/sm:1/enc/nwbul2rhTjrQB8Aq/UV3GLqmPWgW9FyCz/dJGjLlCBvE94az3d/TCR1J3cBidi7CojB/0vPyPbtSVsQXJ7KC/g_t-1FYieDJKgG_M/_Ipue3lLErf5VQqg/tKkVaqyMtlxYtbhZ/EjZfE75dCR2HvXF-/XGk8wf-RLtdgjdMo/Z9ElpbCJaTReSS_g/pvqdU9MzYZ8Vg9XP/FoG7_LWXcAFZ4kM5/Gg6SSY-GjVkv51OY/8zZaEK77Eog.jpg", "https://imgproxy.fourthwall.dev/4P3P3Zi4pBncj3vM42gFaq407VjbmadHrOd0z18ZjrE/w:1920/sm:1/enc/lpG0B6qhRzpGvK3V/PXVMa6-ZvEx6ephi/mbfabXNiNNkn5AB3/v2C3KViI2mMC5LnG/QGXj6UxQRaQF-4d3/aC7fV2jYRUzvr3D3/Uto7uUw4xTm-sDRo/BAjxAAt2aoI3cx4y/aqZYuQo7IAOg7DZa/EPq5HgmfIodBvofR/uzatkeRWgkJtQjNl/s9vJU3HtWzRxBiPg/8u8tHNbKd46SjQ0-/3b1alJrd61MPQ3Ht/cHfg7iROzAg.jpg", "One Thing Pop Art Tee", "White · Pop art grid front, logo on upper back", SP + "one-thing-pop-art-white-tee", "$30"),
-    ("https://imgproxy.fourthwall.dev/2msmlBgXkLfkGO-lzdVY7KL1D93HhNEKWHcE16rOgM0/w:1920/sm:1/enc/-tOJoAa071kOxmEz/64Gyqts5LVx8Cr_D/Ptuz66xjwZ6FouZ6/5RCDIsx81sZmVtzL/_tL6yo67-08qXQan/yWbS64vgXn9ydWyc/7yivz6mlEDyIaw9n/-X7S9TCnR_o8_BSR/i9D4eSzMNg1JFOHd/-mjXI_blpE0l02uN/Rwi9couCxqdxBoA0/H67eng43nLtrZk39/sRZhcwZL40fmGDpw/3dFpH2RvHjPzE4K5/HWYVZV8w4rk.jpg", "https://imgproxy.fourthwall.dev/G0-g6HYp0O2cpLWW9JCM0izaWmPP6wUPLGw6pmfBX8A/w:1920/sm:1/enc/tYKRcvihyg1O_TXp/CypRKwG3y3FHs-E0/rtsZa_XHnQ7ZvnrV/6WneVHtGoc1MqzaW/0CT8EJg0NKNtsx3X/Y7KEgarpnbTPpXNI/McIkb2wvtYCKKcEE/1curjJJrOar8NbRy/cpyDpexy1jxLlMwI/Bhh_WVhcgrib44pC/sUOpNAdEFHE84vpw/2yxSa7x5Gq6D88SD/YErdVMRVxNK3lBFF/hrM_w57kmdCXSwgu/vq6QCFFzZXg.jpg", "One Thing Hoodie", "Black · Logo front, hand back", SP + "one-thing-black-hoodie", "$45"),
-    ("https://imgproxy.fourthwall.dev/aVGDdw-FkLlEcLWZpgZHWp2bcXssVEOv33rYPG-J3rc/w:1920/sm:1/enc/O4Xz71yioq3PCX6h/0oP7aYXY_QhGxFqs/zm45je6gAjC1nJGF/1RzhgSqOv1cvYETI/A_DqCJyfQjLYFuSX/iT2J4qWr_rLRYjDB/zBfmkoDvpOCvD57_/LsnwnlrQCZhaMGRW/7TbtnQrFbwBSv7qL/kRouOnFnck3WtOqP/f6gUkwI90rzDF59Y/4aLgYpTOboPoSwwL/iFD_RvftrzSeBF8w/AmcKum0G5_vWLvO0/QbZMpaNKZWI.jpg", "https://imgproxy.fourthwall.dev/6Kh4s7XJ9-o7gUwTiOWM19n8kBRidniSBgXxxOZZ4Aw/w:1920/sm:1/enc/oBBDO47u-YEI44C_/nCJExxSnG-e-BkvO/S4Er4vGfaMibHQu3/BXu2icvIFXoURyCl/sBKkxSNewaSDRfCg/_IU1ooNSW0JkFxw_/svmEZoErdSNJsJba/ZAhRYWhCoKK4h3fc/2Deg4iCeIofH1-_x/N_4YztknaUkV-EDp/SQIVnfwhNPXEGQcW/iDLoANKPM6wakTgq/3YbjcagLbRODhWqR/HrfDiwa9gj5tqzyp/QMPo4sEoxMM.jpg", "One Thing Tee", "Black · Logo front, hand back", SP + "one-thing-black-tee", "$30"),
-    ("https://imgproxy.fourthwall.dev/hDtqfZyaxO-GafZ1zh9JNlCO9L6p4537sdPS9Uunays/w:1920/sm:1/enc/wAVc3HRXQK6HFhb6/BfwzrvLx_mJsgie2/8Khia_fkI6WFVoHH/ELW0aH6HUKSXPEpO/L2nRRCfmE1MQNxNk/Aew8aFmxBrOXEaH-/IlWGv-xBJuWsU7en/qiClFjBoBRRVj0vr/k7zAie7goWLLEhY0/4tGscUO7jae_jsu2/kfextHpn_47SIZuq/8YrW1noovLL8yEHa/CKrOxLP2qQDLDUxD/2FL-h_G7LUNvpe9W/ohvHQxc2ZSU.jpg", "https://imgproxy.fourthwall.dev/75ks8GrDT8x4CSbE2S8I3rzCFRHWLsFoLDdjxT8qmW0/w:1920/sm:1/enc/ZukTqp1JqFlZa7we/Lz25aEv0C3IEGWTc/Y5sucY9u7A1t7LP7/Oz7UmEX_zoBSKHHR/RC4Upto_CID5VchO/gdSyE-uWjLTcZR6O/VVOj7vyYsDN78Cq0/IBAKc7NYebcpCbSx/Enprvv71ed-mBxiy/ahwAOgk-78XnHQRW/byDqf8pb7e96KeYg/v0ILKNS3_UF02XmJ/cvfhXH-V4uvSwfP-/GpcCajOPNMtQu1lN/WDNybKPhqxQ.jpg", "One Thing Trucker Hat", "Black / grey mesh · Embroidered logo", SP + "one-thing-trucker-hat", "$32"),
-    ("https://imgproxy.fourthwall.dev/nB-XtWxNKf1JqpTOwiOXHmntjlPVDxyA01FZN44Fxu8/w:1920/sm:1/enc/ljNHy2SNZvcm6Jaj/c7ZI9uIrNmxvAheP/Jo4i-emVXUTb1sOl/ba4nzZn2VNuR3kr5/L7quS7IKKaGGKRV-/X3Aap33VekRYXXEp/nkIqFXxZ-YH_KBot/Jl8_joydFeNce_BT/YjwB5NQt-4jHk3mP/CffXBKSuDc2H_wty/yNh7GOc-ajLWIVx0/iLv6FXxZYyIdIHUz/nGn1qdIlZu3CVcJO/zodHo2_Rt5OrcyNS/NBiwAPoGoCo.jpg", "https://imgproxy.fourthwall.dev/-hJrhYgjqcQml2Y1t6oM2mKoLq-ZMjACGyysc62dnvY/w:1920/sm:1/enc/N9miGjfPoGlhscxh/7Hf8y7AiDjEQj3nE/bByxBpelkkvhlToz/WzUq5hfv0X294ZzP/2HUUtcRSgGABG2kJ/20wuq9JYIXTu4mDm/4tInt7lVHkrdNqI1/UuYq4Dlo1N1OYyyx/l5OUTkxAAOG96rtj/G2FsvVAyOutMZqM4/bDvgocxtIlhUOS38/EPJbim8IDl9-V6hG/SjwoD90Ul6yzFmNx/4B87JkOYy0MshVnb/rxYP0UfCnoA.jpg", "One Thing Beanie", "Black cuffed knit · Embroidered logo", SP + "one-thing-beanie", "$26"),
+M = "/images/merch/v2/"
+PRODUCTS = [  # (front image, hover image or None, name, details, product url, price)
+    # apparel photos: Fourthwall product shots saved in Merch/Clothing 12-14, resized to 900x1200 webp in /images/merch/v2/
+    (M+"jersey-front.webp", M+"jersey-back.webp", "One Thing Nebula Hockey Jersey", "New · All-over print · ONE THING 1 on the back", SP + "one-thing-nebula-hockey-jersey", "$35.59"),
+    (M+"smf-tee-front.webp", M+"smf-tee-model.webp", "Surprise MF Tee", "Red · Face stencil front, hand on upper back", SP + "surprise-mf-shirt", "$28"),
+    (M+"popart-tee-front.webp", M+"popart-tee-model.webp", "One Thing Pop Art Tee", "White · Pop art grid front, logo on upper back", SP + "one-thing-pop-art-white-tee", "$30"),
+    (M+"hoodie-front.webp", M+"hoodie-model.webp", "One Thing Hoodie", "Black · Logo front, hand back", SP + "one-thing-black-hoodie", "$45"),
+    (M+"tee-front.webp", M+"tee-model.webp", "One Thing Tee", "Black · Logo front, hand back", SP + "one-thing-black-tee", "$30"),
+    (M+"trucker-front.webp", M+"trucker-model.webp", "One Thing Trucker Hat", "Black / grey mesh · Embroidered hand", SP + "one-thing-trucker-hat", "$32"),
+    (M+"beanie-front.webp", M+"beanie-model.webp", "One Thing Beanie", "Black cuffed knit · Embroidered hand", SP + "one-thing-beanie", "$26"),
     ("/images/merch/poster-surprise-mf.webp", None, "Surprise MF Poster", "Art print · Matte paper", SP + "surprise-mf-poster", "$15"),
     ("/images/merch/sticker-logo.webp", None, "One Thing Logo Sticker", "Kiss-cut · Vinyl", SP + "one-thing-kiss-cut-sticker", "$5"),
 ]
@@ -755,21 +757,24 @@ DIGITAL = [
     ("/images/cover-idfk.jpg", None, "IDFK", "Download · WAV + MP3", SP + "idfk-digital-download-wav-mp3", "$2"),
     ("/images/cover-surprise-mf.jpg", None, "Surprise MF", "Download · WAV + MP3", SP + "surprise-mf-digital-download-wav-mp3", "$2"),    ("/images/cover-gummy.jpg", None, "Gummy (One Thing Remix)", "Download · WAV + MP3", SP + "gummy-one-thing-remix-digital-download-wav-mp3", "$2"),
 ]
-LOOKBOOK = [("https://imgproxy.fourthwall.dev/OukxT3c5tCA-lM8JWjbZqDyGyDnkJodCgsSX2c36o4w/w:1920/sm:1/enc/MQ8QmRpzT5sVHfZJ/ath0Zt-mFUbYV-eI/_HrbdpNU_87Db7ov/A0cOKW9lF35Cj4H8/wRUAeffiUDf0ANiT/j609tXW0q9v8R_DT/U3MiXreAaQpnv5qq/2fruA6ihyAQnh6fu/PM4QYRs4sAXQd1PT/cRhPOsqmAr4QfAE5/BlUkYmKlsYQCtVJx/b8ugCiNd8U_bTbJI/w20RzViEnj1DJA3O/etUjmgZV4nr0GnuA/dXRtGzHLA4o.jpg","One Thing Hoodie, back"),("https://imgproxy.fourthwall.dev/46514-dLmXXrBtlCvtBZ3975_nC3CQ5fxS4PVVFgH4U/w:1920/sm:1/enc/eo1YHpkA21LlUrZu/8yQ19y1a2TafVIk3/wC7bH1eDWIJYkAoW/kFy-WQ__6eh0Sshr/FIFS30aQKbIhemPZ/679h2XHCzdVUw0r2/MAcjpTa5eT0pDmo8/1MnMA2mukrz7SgOo/hGprvou_qw6HKJb2/IreVNfzt8Wrz9PX8/UhvVah8ZHwwrGKUs/TQ1GWZvZ68mXsL6p/d6lB4ZqhTrJrMB_z/idaO0SUhpEqyb-wn/wjgb7Yq5mK0.jpg","One Thing Hoodie, front"),
-            ("https://imgproxy.fourthwall.dev/_4RTb0iHhyNNPEEdWD4QXcPLpR0c2LmMG9RJA_4no_k/w:1920/sm:1/enc/G5jjPOyxZnaOe9du/aZv0qvALsGupzcPS/emdCZnqpGV46yf5N/LJXJ-0dA7Ww3M2q_/xkFPMhW8rXQHxaPu/BCqmSI4ZCvXhWrgH/RiUf5WXWfLyMmL_7/fxWREBsQo-Uh_n0z/yulVU7M7TkB5mbxk/eZ1ip42FFRIgEFR0/vidjqa1DtTCUZRkB/8Ti1hsET6jHPksSn/MOd9k9xdDDXWdAEx/YaHXtygE1TljQcfV/jHz7rqjX4hs.jpg","One Thing Tee, back"),("https://imgproxy.fourthwall.dev/1Sm1vJP1S8AW4QPJ0me8F768p1wDm1U3E3v0uDD9RJQ/w:1920/sm:1/enc/DeoWBv7S7usv0v0d/Je2MtVowOI-JB8xa/1Tb0if3Zo5J6hD9W/HepYtGyiqvzLVVMw/bhSV15T8SgPCi8lA/xBM2l0glIjVMyU9B/oBGRIokWhagUb2jT/KrGi4rQNVp8-qMc9/5mBXw8MZrDNAThzD/dl0MoksC1scM7tU0/vKCqEhvHwEW_Y0oP/1ZnhY4A0lYNvLBl7/fHkIpxMQiURleOWG/25mkdp1U6ENKaVey/20-R8_2PFW4.jpg","One Thing Tee, front")]
+LOOKBOOK = [(M+"jersey-collar.webp","Nebula hockey jersey, rave checker yoke and collar"),(M+"hoodie-back-model.webp","One Thing Hoodie, back"),
+            (M+"smf-tee-back-model.webp","Surprise MF Tee, back"),(M+"trucker-model-2.webp","One Thing Trucker Hat"),
+            (M+"jersey-cuff.webp","Nebula hockey jersey, striped cuff and hem"),(M+"tee-back-model.webp","One Thing Tee, back"),
+            (M+"popart-tee-back-model.webp","Pop Art Tee, back"),(M+"beanie-model-2.webp","One Thing Beanie")]
 
 SHOP_LIVE = True
 shop_cta = (f'<a class="btn acid" {x(SHOP_URL)}>Shop the full store</a><a class="btn" href="#digital">Music downloads</a>' if SHOP_LIVE else
             f'<a class="btn acid" {x(IG)}>Follow for the drop</a><a class="btn" {x(TT)}>TikTok</a>')
 shop_label = "Official store" if SHOP_LIVE else "Merch store · Coming soon"
-shop_sub = ("Hoodies, tees, the new Surprise MF and Pop Art shirts, hats, beanies, posters, stickers, downloads and vinyl. Merch is printed to order and shipped to you." if SHOP_LIVE else
+shop_sub = ("The new Nebula hockey jersey, hoodies, tees, the Surprise MF and Pop Art shirts, hats, beanies, posters, stickers, downloads and vinyl. Merch is printed to order and shipped to you." if SHOP_LIVE else
             "The new One Thing store is opening any minute. Hoodies, tees and stickers, printed to order. Follow along so you don't miss the drop.")
 def product(front, back, name, det, url, price, cover=False):
     alt = det.replace("&amp;", "and")
     cls = ' style="width:78%"' if cover else ""
-    imgs = f'<img class="front{" has-back" if back else ""}" src="{front}" alt="{name} – {alt}" loading="lazy"{cls}>'
+    fill = " fill" if front.startswith(M) else ""
+    imgs = f'<img class="front{fill}{" has-back" if back else ""}" src="{front}" alt="{name} – {alt}" loading="lazy"{cls}>'
     if back:
-        imgs += f'<img class="back" src="{back}" alt="{name}, back" loading="lazy">'
+        imgs += f'<img class="back{fill}" src="{back}" alt="{name}, {'back' if 'back' in back else 'worn'}" loading="lazy">'
     return (f'<a class="product" {x(url)}><div class="shot">{imgs}</div>'
             f'<div class="info"><span class="meta">{det}</span><h3>{name}</h3>'
             f'<span class="go" style="display:flex;justify-content:space-between"><span>Buy now</span><span style="color:var(--acid)">{price}</span></span></div></a>')
