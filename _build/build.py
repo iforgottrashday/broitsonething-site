@@ -331,6 +331,25 @@ QUOTES = '''<div class="quotes">
     <div class="quote"><q>Hits like a sucker punch in a mosh pit.</q><cite>— Entertainment Now</cite></div>
   </div>'''
 
+PRESS = [  # (outlet, where/date, headline, pull line, url)
+    ("Perspective on Life", "Netherlands · Dec 6, 2026", "One Thing Drops Heavy Riddim and Brostep Energy on Surprise MF",
+     "A playful, glitch-hop groove that slams into a heavy riddim and brostep drop, already proven in live DJ sets.",
+     "https://www.perspectiveonlife.nl/2026/12/one-thing-surprise-mf-riddim-dubstep-review.html"),
+    ("Beat for Beat", "Brazil · Dec 5, 2026", "One Thing surpreende com a potência de \u201cSurprise MF\u201d",
+     "\u201cAn intense track that bets on impact and energy from start to finish.\u201d (translated from Portuguese)",
+     "https://beatforbeat.com.br/site/one-thing-surpreende-com-a-potencia-de-surprise-mf/"),
+]
+def press_block():
+    cards = "".join(f'''<a class="press-card" href="{u}" target="_blank" rel="noopener">
+      <span class="meta">{o} · {w}</span><h3>{h}</h3><p>{q}</p><span class="go">Read the article</span></a>''' for o, w, h, q, u in PRESS)
+    return f'''<section id="press">
+  <div class="wrap">
+    <div class="head"><div><div class="label">Press</div><h2>In the press</h2></div></div>
+    <div class="press-grid">{cards}</div>
+  </div>
+</section>'''
+PRESS_BLOCK = press_block()
+
 # ---------------------------------------------------------------- HOME
 page("/", "One Thing | Dubstep Producer & DJ – Cincinnati",
      "One Thing is a dubstep & riddim producer and DJ from Cincinnati. New single Surprise MF out Dec 4. Hypnosis hit #3 on Beatport. Music, merch and booking.",
@@ -667,6 +686,8 @@ page("/presskit/", "Press Kit (EPK) | One Thing – Dubstep Producer & DJ",
 </section>
 
 <section style="padding:64px 0"><div class="wrap">{QUOTES}</div></section>
+
+{PRESS_BLOCK}
 
 {SMF_REACTS}
 
