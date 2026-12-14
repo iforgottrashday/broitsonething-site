@@ -128,7 +128,7 @@ def join_block(big=False):
     <div class="sib-form ot-join__form">
       <div id="sib-form-container" class="sib-form-container">
         <div id="error-message" class="sib-form-message-panel"><div class="sib-form-message-panel__text sib-form-message-panel__text--center"><svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon"><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"/></svg><span class="sib-form-message-panel__inner-text">Something glitched. Try again in a sec.</span></div></div>
-        <div id="success-message" class="sib-form-message-panel"><div class="sib-form-message-panel__text sib-form-message-panel__text--center"><svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon"><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"/></svg><span class="sib-form-message-panel__inner-text">You're in. Check your inbox for the Fondue remix 🦍</span></div></div>
+        <div id="success-message" class="sib-form-message-panel"><div class="sib-form-message-panel__text sib-form-message-panel__text--center"><svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon"><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"/></svg><span class="sib-form-message-panel__inner-text">You're in. Check your inbox for the Fondue remix.</span></div></div>
         <div id="sib-container" class="sib-container--large sib-container--vertical">
           <form id="sib-form" method="POST" action="{BREVO_ACTION}" data-type="subscription">
             <div class="sib-input sib-form-block"><div class="form__entry entry_block"><div class="form__label-row">
