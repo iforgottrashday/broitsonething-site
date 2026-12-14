@@ -518,7 +518,7 @@ page("/video/", "Video | One Thing – Riddim & Dubstep DJ Sets",
       {yt(f"https://www.youtube.com/embed/{RP2_MIX}?rel=0", "One Thing - Riddim Part 2 (34 minute riddim mix)")}
       <div class="feature-cap">
         <div><span>New mix · 34 minutes · 33 tracks</span><b>One Thing – Riddim Part 2</b></div>
-        <a class="btn acid" {x(YT + "?sub_confirmation=1")}>Subscribe on YouTube</a>
+        <a class="btn acid" {x(SC + "/one-thing-riddim-part-2-dj-mix")}>Listen on SoundCloud</a>
       </div>
     </div>
   </div>
@@ -704,6 +704,7 @@ page("/presskit/", "Press Kit (EPK) | One Thing – Dubstep Producer & DJ",
         <p>What a One Thing set looks and sounds like.</p>
         {yt(f"https://www.youtube.com/embed/{DEMO_VIDEO}", "One Thing 30-minute demo DJ set")}
       </div>
+      <div class="player"><span class="meta">New DJ mix · 34 minutes</span><h3>Riddim Part 2</h3><p>33 tracks of riddim, no breaks.</p>{sc_player("one-thing-riddim-part-2-dj-mix")}</div>
       <div class="player"><span class="meta">Audio demo</span><h3>Riddim Part 1</h3><p>Riddim demo mix.</p>{sc_player("riddim-part-1")}</div>
       <div class="player"><span class="meta">Fan-favorite remix</span><h3>Fondue (One Thing Remix)</h3><p>The SonReal remix y'all keep asking for.</p>{sc_player("one-thing-fondue-remix")}</div>
       <div class="player wide">
