@@ -743,12 +743,12 @@ M = "/images/merch/v2/"
 PRODUCTS = [  # (front image, hover image or None, name, details, product url, price)
     # apparel photos: Fourthwall product shots saved in Merch/Clothing 12-14, resized to 900x1200 webp in /images/merch/v2/
     (M+"jersey-front.webp", M+"jersey-back.webp", "One Thing Nebula Hockey Jersey", "New · All-over print · ONE THING 1 on the back", SP + "one-thing-nebula-hockey-jersey", "$35.59"),
-    (M+"smf-tee-front.webp", M+"smf-tee-model.webp", "Surprise MF Tee", "Red · Face stencil front, hand on upper back", SP + "surprise-mf-shirt", "$28"),
-    (M+"popart-tee-front.webp", M+"popart-tee-model.webp", "One Thing Pop Art Tee", "White · Pop art grid front, logo on upper back", SP + "one-thing-pop-art-white-tee", "$30"),
-    (M+"hoodie-front.webp", M+"hoodie-model.webp", "One Thing Hoodie", "Black · Logo front, hand back", SP + "one-thing-black-hoodie", "$45"),
-    (M+"tee-front.webp", M+"tee-model.webp", "One Thing Tee", "Black · Logo front, hand back", SP + "one-thing-black-tee", "$30"),
-    (M+"trucker-front.webp", M+"trucker-model.webp", "One Thing Trucker Hat", "Black / grey mesh · Embroidered hand", SP + "one-thing-trucker-hat", "$32"),
-    (M+"beanie-front.webp", M+"beanie-model.webp", "One Thing Beanie", "Black cuffed knit · Embroidered hand", SP + "one-thing-beanie", "$26"),
+    (M+"smf-tee-front-clean.webp", M+"smf-tee-model.webp", "Surprise MF Tee", "Red · Face stencil front, hand on upper back", SP + "surprise-mf-shirt", "$28"),
+    (M+"popart-tee-front-clean.webp", M+"popart-tee-model.webp", "One Thing Pop Art Tee", "White · Pop art grid front, logo on upper back", SP + "one-thing-pop-art-white-tee", "$30"),
+    (M+"hoodie-front-clean.webp", M+"hoodie-model.webp", "One Thing Hoodie", "Black · Logo front, hand back", SP + "one-thing-black-hoodie", "$45"),
+    (M+"tee-front-clean.webp", M+"tee-model.webp", "One Thing Tee", "Black · Logo front, hand back", SP + "one-thing-black-tee", "$30"),
+    (M+"trucker-front-clean.webp", M+"trucker-model.webp", "One Thing Trucker Hat", "Black / grey mesh · Embroidered hand", SP + "one-thing-trucker-hat", "$32"),
+    (M+"beanie-front-clean.webp", M+"beanie-model.webp", "One Thing Beanie", "Black cuffed knit · Embroidered hand", SP + "one-thing-beanie", "$26"),
     ("/images/merch/poster-surprise-mf.webp", None, "Surprise MF Poster", "Art print · Matte paper", SP + "surprise-mf-poster", "$15"),
     ("/images/merch/sticker-logo.webp", None, "One Thing Logo Sticker", "Kiss-cut · Vinyl", SP + "one-thing-kiss-cut-sticker", "$5"),
 ]
