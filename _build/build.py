@@ -114,14 +114,14 @@ var AUTOHIDE=Boolean(0);
 </script>
 <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
 """
-FREE_DL = "https://www.dropbox.com/scl/fi/jbn2cpkjxfrpftl4s1cgd/One-Thing-SonReal-Fondue-Remix.zip?rlkey=vtqmsk6l2b6ejnz86bmtbt06z&dl=0"  # swap for the free-pack Dropbox folder link
+FREE_DL = "https://www.dropbox.com/scl/fi/31vjv08oymbhlv3ar1aal/One-Thing-Free-Pack.zip?rlkey=ygu3kb2dpjehpsuezqe9wacfk&dl=0"
 def join_block(big=False, pitch=None, success=None):
     return f"""<section class="ot-join{' ot-join--big' if big else ''}" id="join">
   <div class="wrap ot-join__grid">
     <div class="ot-join__pitch">
       {pitch or """<div class="label">Fan list</div>
-      <h2>Get Fondue <span class="acid-t">free</span></h2>
-      <p>Join the fan list and get my SonReal Fondue remix as a free WAV + MP3 download, the one y'all keep asking for. Plus new music, merch drops and shows first.</p>"""}
+      <h2>Get the <span class="acid-t">free pack</span></h2>
+      <p>Join the fan list and get four tracks free: Surprise MF plus my Fondue, Cliche and Rock That Body remixes, as 320 kbps MP3s. Plus new music, merch drops and shows first.</p>"""}
       <div class="ot-join__social"><span>Follow along</span>
         <a class="ot-soc ot-soc--spot" {x(SPOTIFY)}>Spotify</a><a class="ot-soc" {x(TT)}>TikTok</a><a class="ot-soc" {x(IG)}>Instagram</a><a class="ot-soc" {x(YT)}>YouTube</a>
       </div>
@@ -129,7 +129,7 @@ def join_block(big=False, pitch=None, success=None):
     <div class="sib-form ot-join__form">
       <div id="sib-form-container" class="sib-form-container">
         <div id="error-message" class="sib-form-message-panel"><div class="sib-form-message-panel__text sib-form-message-panel__text--center"><svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon"><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"/></svg><span class="sib-form-message-panel__inner-text">Something glitched. Try again in a sec.</span></div></div>
-        <div id="success-message" class="sib-form-message-panel"><div class="sib-form-message-panel__text sib-form-message-panel__text--center"><svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon"><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"/></svg><span class="sib-form-message-panel__inner-text">{success or "You're in. Check your inbox for the Fondue remix."}</span></div></div>
+        <div id="success-message" class="sib-form-message-panel"><div class="sib-form-message-panel__text sib-form-message-panel__text--center"><svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon"><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"/></svg><span class="sib-form-message-panel__inner-text">{success or "You're in. Check your inbox for the free pack."}</span></div></div>
         <div id="sib-container" class="sib-container--large sib-container--vertical">
           <form id="sib-form" method="POST" action="{BREVO_ACTION}" data-type="subscription">
             <div class="sib-input sib-form-block"><div class="form__entry entry_block"><div class="form__label-row">
@@ -838,15 +838,15 @@ old.write_text('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equi
 
 # ---------------------------------------------------------------- 404
 page("/join/", "Join the fan list | One Thing", "Get new One Thing music, merch drops and shows first, by email or text.",
-     f"""<section class="page-hero"><div class="wrap"><div class="label">One Thing</div><h1>Don't miss <span>a drop</span></h1><p class="sub">New tracks drop frequently. The fan list hears about them first, and you get my Fondue remix free when you join.</p></div></section>
+     f"""<section class="page-hero"><div class="wrap"><div class="label">One Thing</div><h1>Don't miss <span>a drop</span></h1><p class="sub">New tracks drop frequently. The fan list hears about them first, and you get four tracks free when you join.</p></div></section>
 {join_block(big=True)}""", join=False)
 
 page("/free/", "Free Downloads | One Thing", "Free One Thing downloads. Drop your email and get every free track in one pack.",
-     f"""<section class="page-hero"><div class="wrap"><div class="label">One Thing</div><h1>Free <span>downloads</span></h1><p class="sub">Every free One Thing track in one pack. Drop your email and the download link is yours.</p></div></section>
+     f"""<section class="page-hero"><div class="wrap"><div class="label">One Thing</div><h1>Free <span>downloads</span></h1><p class="sub">Four free One Thing tracks in one pack. Drop your email and the download link is yours.</p></div></section>
 {join_block(big=True,
     pitch='''<div class="label">Download gate</div>
       <h2>Get the <span class="acid-t">free pack</span></h2>
-      <p>One zip with all the free stuff: remixes, edits and whatever else I've given away. WAV + MP3. You'll also get new music, merch drops and shows first.</p>''',
+      <p>Surprise MF plus my Fondue, Cliche and Rock That Body remixes in one zip, 320 kbps MP3. You'll also get new music, merch drops and shows first.</p>''',
     success=f'''You're in. Here's your download:<br><a class="btn acid" style="margin-top:14px" href="{FREE_DL}" target="_blank" rel="noopener">Download the free pack</a><br><small style="display:block;margin-top:10px;opacity:.75">The link is in your inbox too.</small>''')}""", join=False, noindex=True)
 
 page("/404.html", "Page not found | One Thing", "This page doesn't exist.",
