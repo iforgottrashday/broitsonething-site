@@ -742,7 +742,7 @@ page("/presskit/", "Press Kit (EPK) | One Thing – Dubstep Producer & DJ",
 M = "/images/merch/v2/"
 PRODUCTS = [  # (front image, hover image or None, name, details, product url, price)
     # apparel photos: Fourthwall product shots saved in Merch/Clothing 12-14, resized to 900x1200 webp in /images/merch/v2/
-    (M+"jersey-front.webp", M+"jersey-back.webp", "One Thing Nebula Hockey Jersey", "New · All-over print · ONE THING 1 on the back", SP + "one-thing-nebula-hockey-jersey", "$35.59"),
+    (M+"jersey-front.webp", M+"jersey-back.webp", "One Thing Nebula Hockey Jersey", "New · All-over print · ONE THING 1 on the back", SP + "one-thing-nebula-hockey-jersey", "$65"),
     (M+"smf-tee-front-clean.webp", M+"smf-tee-model.webp", "Surprise MF Tee", "Red · Face stencil front, hand on upper back", SP + "surprise-mf-shirt", "$28"),
     (M+"popart-tee-front-clean.webp", M+"popart-tee-model.webp", "One Thing Pop Art Tee", "White · Pop art grid front, logo on upper back", SP + "one-thing-pop-art-white-tee", "$30"),
     (M+"hoodie-front-clean.webp", M+"hoodie-model.webp", "One Thing Hoodie", "Black · Logo front, hand back", SP + "one-thing-black-hoodie", "$45"),
