@@ -777,6 +777,7 @@ PRODUCTS = [  # (front image, hover image or None, name, details, product url, p
 DIGITAL = [
     ("/images/cover-hypnosis.jpg", None, "Hypnosis – Full Album", "Download · WAV", SP + "hypnosis-album-digital-download-wav", "$10"),
     ("/images/cover-idfk.jpg", None, "IDFK", "Download · WAV + MP3", SP + "idfk-digital-download-wav-mp3", "$2"),
+    ("/images/cover-ghostify.jpg", None, "Ghostify", "New · Download · WAV + MP3", SP + "ghostify-digital-download-wav-mp3", "$2"),
     ("/images/cover-surprise-mf.jpg", None, "Surprise MF", "Download · WAV + MP3", SP + "surprise-mf-digital-download-wav-mp3", "$2"),    ("/images/cover-gummy.jpg", None, "Gummy (One Thing Remix)", "Download · WAV + MP3", SP + "gummy-one-thing-remix-digital-download-wav-mp3", "$2"),
 ]
 LOOKBOOK = [(M+"jersey-collar.webp","Nebula hockey jersey, rave checker yoke and collar"),(M+"hoodie-back-model.webp","One Thing Hoodie, back"),
