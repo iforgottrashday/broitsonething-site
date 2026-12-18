@@ -49,6 +49,9 @@ SMF_SPOTIFY = "https://open.spotify.com/track/2XN13X6lu8sI5zwNmyiVwo"
 DROP_ISO = "2026-12-04T00:00:00-05:00"
 GHOST_PRESAVE = "https://distrokid.com/hyperfollow/onething1/ghostify"
 GHOST_ISO = "2026-12-18T00:00:00-05:00"
+GHOST_SPOTIFY = "https://open.spotify.com/track/0cEpJCclk80W5kvx1wpDSV"
+GHOST_SC = SC + "/ghostify"
+GHOST_YT = "https://youtu.be/zN7tHCikMVM"
 
 IDFK = "https://open.spotify.com/track/3NnJxuHOIrjuUmQeSTVJSX"
 GUMMY = "https://open.spotify.com/track/0lxn7jtNGoNomkbPOA1Sp9"
@@ -241,7 +244,7 @@ def card(href, img, alt, meta, title, text="", go="Listen", external=True):
       </a>'''
 
 RELEASES = [
-    card(GHOST_PRESAVE, "/images/cover-ghostify.jpg", "Ghostify cover art", "Single · Dec 18", "Ghostify", "New One Thing single. Pre-save it on Spotify now."),
+    card(GHOST_SPOTIFY, "/images/cover-ghostify.jpg", "Ghostify cover art", "New single · Out now", "Ghostify", "Out now on Spotify, SoundCloud and all platforms."),
     card(SC + "/rockthatbody", "/images/cover-rock-that-body.jpg", "Rock That Body (One Thing Remix) cover art", "Remix · Out now", "Rock That Body<br>(One Thing Remix)", "Black Eyed Peas, flipped into dubstep at 145. Free on SoundCloud."),
     card(SC + "/cliche", "/images/cover-cliche.jpg", "Cliche (One Thing Remix) cover art", "Remix · Out now", "Cliche<br>(One Thing Remix)", "Borgeous original, flipped into dubstep. Free on SoundCloud."),
     card(IDFK, IMG["idfk"], "IDFK cover art", "Single · Out now", "IDFK", "Spotify, Beatport and all platforms."),
@@ -267,11 +270,10 @@ SOON = f'''<section class="soon" id="next">
   <div class="wrap soon-grid">
     <img src="/images/cover-ghostify.jpg" alt="One Thing – Ghostify single cover art">
     <div>
-      <div class="label">Next drop</div>
+      <div class="label">New single · Out now</div>
       <h2>Ghostify</h2>
-      <div class="date">Friday, December 18 · 12AM</div>
-      {COUNTDOWN}
-      <div class="btns"><a class="btn hot" {x(GHOST_PRESAVE)} data-drop-cta="{GHOST_PRESAVE}">Pre-save on Spotify</a></div>
+      <div class="date">Out now · December 18</div>
+      <div class="btns"><a class="btn hot" {x(GHOST_SPOTIFY)}>Listen on Spotify</a><a class="btn" {x(GHOST_SC)}>SoundCloud</a><a class="btn" {x(GHOST_YT)}>Watch on YouTube</a></div>
     </div>
   </div>
 </section>'''
@@ -352,7 +354,7 @@ PRESS_BLOCK = press_block()
 
 # ---------------------------------------------------------------- HOME
 page("/", "One Thing | Dubstep Producer & DJ – Cincinnati",
-     "One Thing is a dubstep & riddim producer and DJ from Cincinnati. New single Surprise MF out Dec 4. Hypnosis hit #3 on Beatport. Music, merch and booking.",
+     "One Thing is a dubstep & riddim producer and DJ from Cincinnati. New single Ghostify out now. Hypnosis hit #3 on Beatport. Music, merch and booking.",
      f'''<header class="hero" id="top">
   <div class="wrap">
     <div class="hero-grid">
@@ -364,8 +366,7 @@ page("/", "One Thing | Dubstep Producer & DJ – Cincinnati",
           <a class="btn" {x(SC)}>SoundCloud</a>
         </div>
         <p class="new">New mix <a {x(SC + "/one-thing-riddim-part-2-dj-mix")}>Riddim Part 2 – 34 min, out now</a></p>
-        <p class="new" data-until="{GHOST_ISO}">New single <a {x(GHOST_PRESAVE)}>Ghostify – pre-save, out Dec 18</a></p>
-        <template data-after="{GHOST_ISO}"><p class="new">New single <a {x(GHOST_PRESAVE)}>Ghostify – out now</a></p></template>
+        <p class="new">New single <a {x(GHOST_SPOTIFY)}>Ghostify – out now</a></p>
       </div>
       <div class="hero-video">
         <span class="badge">Live</span>
@@ -558,8 +559,8 @@ page("/video/", "Video | One Thing – Riddim & Dubstep DJ Sets",
       <div class="feature">
         {yt(f"https://www.youtube.com/embed/{GHOST_VIZ}?rel=0", "One Thing - Ghostify official visualizer")}
         <div class="feature-cap">
-          <div><span data-until="{GHOST_ISO}">Visualizer · Premieres Dec 18, 12AM</span><template data-after="{GHOST_ISO}"><span>Visualizer · New single</span></template><b>One Thing – Ghostify</b></div>
-          <a class="btn acid" {x(GHOST_PRESAVE)}>Pre-save</a>
+          <div><span>Visualizer · New single</span><b>One Thing – Ghostify</b></div>
+          <a class="btn acid" {x(GHOST_SPOTIFY)}>Listen</a>
         </div>
       </div>
       <template data-after="{DROP_ISO}">
@@ -677,10 +678,8 @@ page("/presskit/", "Press Kit (EPK) | One Thing – Dubstep Producer & DJ",
     <div class="facts">
       <div class="fact"><span>Debut album</span><b>Hypnosis</b><small>#3 · Beatport Dubstep Albums chart</small></div>
       <div class="fact"><span>Fan favorite</span><b>Fondue</b><small>SonReal remix fans keep asking for</small></div>
-      <div class="fact" data-until="{GHOST_ISO}"><span>Latest release</span><b>Surprise MF</b><small>Single · out now (Dec 4)</small></div>
-      <div class="fact" data-until="{GHOST_ISO}"><span>Next drop</span><b><a {x(GHOST_PRESAVE)}>Ghostify</a></b><small>Single · Friday, December 18 · pre-save now</small></div>
-      <template data-after="{GHOST_ISO}"><div class="fact"><span>Latest release</span><b><a {x(GHOST_PRESAVE)}>Ghostify</a></b><small>Single · out now (Dec 18)</small></div></template>
-      <template data-after="{GHOST_ISO}"><div class="fact"><span>Also new</span><b>Surprise MF</b><small>Single · Dec 4</small></div></template>
+      <div class="fact"><span>Latest release</span><b><a {x(GHOST_SPOTIFY)}>Ghostify</a></b><small>Single · out now (Dec 18)</small></div>
+      <div class="fact"><span>Also new</span><b><a {x(SMF_SPOTIFY)}>Surprise MF</a></b><small>Single · Dec 4</small></div>
     </div>
   </div>
 </section>
@@ -700,7 +699,7 @@ page("/presskit/", "Press Kit (EPK) | One Thing – Dubstep Producer & DJ",
       <h2>Always comes back to the wub</h2>
       <p>One Thing is the dubstep alter ego of Cincinnati producer and multi-instrumentalist Shawn Matthew Silvers.</p>
       <p>The project refuses to sit still. It hops genres without warning, but it always lands back on dubstep. One Thing started releasing music in 2026 with the Jersey club tracks "Drill Type" and "If You Get List (VIP)" and the drum &amp; bass cut "Heartbreaker."</p>
-      <p>His debut album, <i>Hypnosis</i>, came out September 4 and climbed to #3 on Beatport's Dubstep Albums chart. His remix of SonReal's "Fondue" became a fan favorite, and he followed with the single <i>IDFK</i> and <i>Gummy (One Thing Remix)</i>. His latest single, <i>Surprise MF</i>, came out December 4, and his next one, <i>Ghostify</i>, drops December 18.</p>
+      <p>His debut album, <i>Hypnosis</i>, came out September 4 and climbed to #3 on Beatport's Dubstep Albums chart. His remix of SonReal's "Fondue" became a fan favorite, and he followed with the single <i>IDFK</i> and <i>Gummy (One Thing Remix)</i>. In December he released back-to-back singles: <i>Surprise MF</i> on December 4 and <i>Ghostify</i> on December 18.</p>
     </div>
     <aside class="quick">
       <div class="label">Fast facts</div>
@@ -730,6 +729,7 @@ page("/presskit/", "Press Kit (EPK) | One Thing – Dubstep Producer & DJ",
         <p>What a One Thing set looks and sounds like.</p>
         {yt(f"https://www.youtube.com/embed/{DEMO_VIDEO}", "One Thing 30-minute demo DJ set")}
       </div>
+      <div class="player"><span class="meta">New single · Dec 18</span><h3>Ghostify</h3><p>The latest One Thing single.</p>{sc_player("ghostify")}</div>
       <div class="player"><span class="meta">New DJ mix · 34 minutes</span><h3>Riddim Part 2</h3><p>33 tracks of riddim, no breaks.</p>{sc_player("one-thing-riddim-part-2-dj-mix")}</div>
       <div class="player"><span class="meta">Audio demo</span><h3>Riddim Part 1</h3><p>Riddim demo mix.</p>{sc_player("riddim-part-1")}</div>
       <div class="player"><span class="meta">Fan-favorite remix</span><h3>Fondue (One Thing Remix)</h3><p>The SonReal remix y'all keep asking for.</p>{sc_player("one-thing-fondue-remix")}</div>
