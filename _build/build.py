@@ -126,7 +126,7 @@ def join_block(big=False, pitch=None, success=None):
     <div class="ot-join__pitch">
       {pitch or """<div class="label">Fan list</div>
       <h2>Get the <span class="acid-t">free pack</span></h2>
-      <p>Join the fan list and get four tracks free: Surprise MF plus my Fondue, Cliche and Rock That Body remixes, as 320 kbps MP3s. Plus new music, merch drops and shows first.</p>"""}
+      <p>Join the fan list and get five tracks free: my new single Sexy Time (yours before it drops Jan 1), Surprise MF, and my Fondue, Cliche and Rock That Body remixes, as 320 kbps MP3s. Plus new music, merch drops and shows first.</p>"""}
       <div class="ot-join__social"><span>Follow along</span>
         <a class="ot-soc ot-soc--spot" {x(SPOTIFY)}>Spotify</a><a class="ot-soc" {x(TT)}>TikTok</a><a class="ot-soc" {x(IG)}>Instagram</a><a class="ot-soc" {x(YT)}>YouTube</a>
       </div>
@@ -874,11 +874,11 @@ old.write_text('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equi
 
 # ---------------------------------------------------------------- 404
 page("/join/", "Join the fan list | One Thing", "Get new One Thing music, merch drops and shows first, by email or text.",
-     f"""<section class="page-hero"><div class="wrap"><div class="label">One Thing</div><h1>Don't miss <span>a drop</span></h1><p class="sub">New tracks drop frequently. The fan list hears about them first, and you get four tracks free when you join.</p></div></section>
+     f"""<section class="page-hero"><div class="wrap"><div class="label">One Thing</div><h1>Don't miss <span>a drop</span></h1><p class="sub">New tracks drop frequently. The fan list hears about them first, and you get five tracks free when you join, including the new single Sexy Time.</p></div></section>
 {join_block(big=True)}""", join=False)
 
 page("/free/", "Free Downloads | One Thing", "Free One Thing downloads. Drop your email and get every free track in one pack.",
-     f"""<section class="page-hero"><div class="wrap"><div class="label">One Thing</div><h1>Free <span>downloads</span></h1><p class="sub">Four free One Thing tracks in one pack. Drop your email and the download link is yours.</p></div></section>
+     f"""<section class="page-hero"><div class="wrap"><div class="label">One Thing</div><h1>Free <span>downloads</span></h1><p class="sub">Five free One Thing tracks in one pack, including the new single Sexy Time. Drop your email and the download link is yours.</p></div></section>
 {join_block(big=True,
     pitch='''<div class="label">Download gate</div>
       <h2>Get the <span class="acid-t">free pack</span></h2>
