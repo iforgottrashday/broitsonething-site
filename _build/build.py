@@ -255,7 +255,8 @@ RELEASES = [
     card(SC + "/01-everything-loaded", IMG["everything"], "Everything Loaded dubstep edit cover art", "Dubstep edit · SoundCloud", "Everything Loaded", "Free on SoundCloud."),
 ]
 MIXES = [
-    card(SC + "/one-thing-riddim-part-2-dj-mix", "/images/cover-riddim-part-2.jpg", "Riddim Part 2 DJ mix cover art", "34 min · New mix", "Riddim Part 2", go="Play"),
+    card(SC + "/one-thing-riddim-part-3-dj-mix", "/images/cover-riddim-part-3.jpg", "Riddim Part 3 DJ mix cover art", "33 min · New mix", "Riddim Part 3", go="Play"),
+    card(SC + "/one-thing-riddim-part-2-dj-mix", "/images/cover-riddim-part-2.jpg", "Riddim Part 2 DJ mix cover art", "34 min · DJ mix", "Riddim Part 2", go="Play"),
     card(SC + "/riddim-part-1", "/images/cover-riddim-part-1.jpg", "Riddim Part 1 DJ mix cover art", "32 min · DJ mix", "Riddim Part 1", go="Play"),
     card(SC + "/october-2026-riddim-dj-mix", IMG["mix_oct"], "October 2026 Riddim DJ Mix cover", "20 min · Oct 2026", "October Riddim Mix", go="Play"),
     card(SC + "/wubsandwich", IMG["mix_wub"], "Wub Sandwich Mix cover", "34 min", "Wub Sandwich", go="Play"),
@@ -370,7 +371,7 @@ page("/", "One Thing | Dubstep Producer & DJ – Cincinnati",
           <a class="btn acid" {x(SPOTIFY)}>Follow on Spotify</a>
           <a class="btn" {x(SC)}>SoundCloud</a>
         </div>
-        <p class="new">New mix <a {x(SC + "/one-thing-riddim-part-2-dj-mix")}>Riddim Part 2 – 34 min, out now</a></p>
+        <p class="new">New mix <a {x(SC + "/one-thing-riddim-part-3-dj-mix")}>Riddim Part 3 – 33 min, 46 tracks, out now</a></p>
         <p class="new" data-until="{ST_ISO}">Next single <a {x(ST_PRESAVE)}>Sexy Time – pre-save, out Jan 1</a> · <a {x(GHOST_SPOTIFY)}>Ghostify out now</a></p>
         <template data-after="{ST_ISO}"><p class="new">New single <a {x(ST_PRESAVE)}>Sexy Time – out now</a></p></template>
       </div>
@@ -737,8 +738,8 @@ page("/presskit/", "Press Kit (EPK) | One Thing – Dubstep Producer & DJ",
         {yt(f"https://www.youtube.com/embed/{DEMO_VIDEO}", "One Thing 30-minute demo DJ set")}
       </div>
       <div class="player"><span class="meta">New single · Dec 18</span><h3>Ghostify</h3><p>The latest One Thing single.</p>{sc_player("ghostify")}</div>
-      <div class="player"><span class="meta">New DJ mix · 34 minutes</span><h3>Riddim Part 2</h3><p>33 tracks of riddim, no breaks.</p>{sc_player("one-thing-riddim-part-2-dj-mix")}</div>
-      <div class="player"><span class="meta">Audio demo</span><h3>Riddim Part 1</h3><p>Riddim demo mix.</p>{sc_player("riddim-part-1")}</div>
+      <div class="player"><span class="meta">New DJ mix · 33 minutes</span><h3>Riddim Part 3</h3><p>46 tracks of riddim, no breaks.</p>{sc_player("one-thing-riddim-part-3-dj-mix")}</div>
+      <div class="player"><span class="meta">DJ mix · 34 minutes</span><h3>Riddim Part 2</h3><p>33 tracks of riddim, no breaks.</p>{sc_player("one-thing-riddim-part-2-dj-mix")}</div>
       <div class="player"><span class="meta">Fan-favorite remix</span><h3>Fondue (One Thing Remix)</h3><p>The SonReal remix y'all keep asking for.</p>{sc_player("one-thing-fondue-remix")}</div>
       <div class="player wide">
         <span class="meta">Debut album · #3 Beatport Dubstep Albums</span>
