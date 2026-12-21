@@ -71,6 +71,7 @@ FONDUE_VIZ = "44YSc-5Hrvw"
 SMF_VIZ = "tCkz0Q0ua3k"
 CLICHE_VIZ = "EpRDcS7sGss"
 GHOST_VIZ = "zN7tHCikMVM"
+ST_VIZ = "DJHjSg7rVso"
 RTB_VIZ = "7gpmnQZvRqQ"
 RP2_MIX = "ijeubEKpmjM"
 FONDUE_SC = SC + "/one-thing-fondue-remix"
@@ -278,7 +279,7 @@ SOON = f'''<section class="soon" id="next">
       <h2>Sexy Time</h2>
       <div class="date">New Year's Day · January 1, 2027 · 12AM</div>
       {COUNTDOWN}
-      <div class="btns"><a class="btn hot" {x(ST_PRESAVE)} data-drop-cta="{ST_PRESAVE}">Pre-save on Spotify</a></div>
+      <div class="btns"><a class="btn hot" {x(ST_PRESAVE)} data-drop-cta="{ST_PRESAVE}">Pre-save on Spotify</a><a class="btn" data-until="{ST_ISO}" {x("https://youtu.be/" + ST_VIZ)}>Hear it early on YouTube</a></div>
       <p class="copy" style="margin-top:18px">Out now: <a {x(GHOST_SPOTIFY)}>Ghostify</a> on Spotify, <a {x(GHOST_SC)}>SoundCloud</a> and <a {x(GHOST_YT)}>YouTube</a>.</p>
     </div>
   </div>
@@ -563,6 +564,13 @@ page("/video/", "Video | One Thing – Riddim & Dubstep DJ Sets",
       <a class="btn" {x(YT + "?sub_confirmation=1")}>Subscribe</a>
     </div>
     <div class="viz-grid">
+      <div class="feature">
+        {yt(f"https://www.youtube.com/embed/{ST_VIZ}?rel=0", "One Thing - Sexy Time official visualizer")}
+        <div class="feature-cap">
+          <div><span data-until="{ST_ISO}">Visualizer · Early listen · Out Jan 1</span><template data-after="{ST_ISO}"><span>Visualizer · New single</span></template><b>One Thing – Sexy Time</b></div>
+          <a class="btn acid" {x(ST_PRESAVE)} data-until="{ST_ISO}">Pre-save</a><template data-after="{ST_ISO}"><a class="btn acid" {x(ST_PRESAVE)}>Listen</a></template>
+        </div>
+      </div>
       <div class="feature">
         {yt(f"https://www.youtube.com/embed/{GHOST_VIZ}?rel=0", "One Thing - Ghostify official visualizer")}
         <div class="feature-cap">
