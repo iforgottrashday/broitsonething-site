@@ -54,6 +54,7 @@ GHOST_SC = SC + "/ghostify"
 GHOST_YT = "https://youtu.be/zN7tHCikMVM"
 ST_PRESAVE = "https://distrokid.com/hyperfollow/onething1/sexy-time"
 ST_ISO = "2027-01-01T00:00:00-05:00"
+ST_SC = SC + "/sexy-time"
 
 IDFK = "https://open.spotify.com/track/3NnJxuHOIrjuUmQeSTVJSX"
 GUMMY = "https://open.spotify.com/track/0lxn7jtNGoNomkbPOA1Sp9"
@@ -279,7 +280,7 @@ SOON = f'''<section class="soon" id="next">
       <h2>Sexy Time</h2>
       <div class="date">New Year's Day · January 1, 2027 · 12AM</div>
       {COUNTDOWN}
-      <div class="btns"><a class="btn hot" {x(ST_PRESAVE)} data-drop-cta="{ST_PRESAVE}">Pre-save on Spotify</a><a class="btn" data-until="{ST_ISO}" {x("https://youtu.be/" + ST_VIZ)}>Hear it early on YouTube</a></div>
+      <div class="btns"><a class="btn hot" {x(ST_PRESAVE)} data-drop-cta="{ST_PRESAVE}">Pre-save on Spotify</a><a class="btn" {x(ST_SC)}>SoundCloud</a><a class="btn" data-until="{ST_ISO}" {x("https://youtu.be/" + ST_VIZ)}>Watch on YouTube</a></div>
       <p class="copy" style="margin-top:18px">Out now: <a {x(GHOST_SPOTIFY)}>Ghostify</a> on Spotify, <a {x(GHOST_SC)}>SoundCloud</a> and <a {x(GHOST_YT)}>YouTube</a>.</p>
     </div>
   </div>
@@ -745,9 +746,9 @@ page("/presskit/", "Press Kit (EPK) | One Thing – Dubstep Producer & DJ",
         <p>What a One Thing set looks and sounds like.</p>
         {yt(f"https://www.youtube.com/embed/{DEMO_VIDEO}", "One Thing 30-minute demo DJ set")}
       </div>
-      <div class="player"><span class="meta">New single · Dec 18</span><h3>Ghostify</h3><p>The latest One Thing single.</p>{sc_player("ghostify")}</div>
+      <div class="player"><span class="meta">New single · Jan 1, 2027</span><h3>Sexy Time</h3><p>The newest One Thing single.</p>{sc_player("sexy-time")}</div>
+      <div class="player"><span class="meta">Single · Dec 18</span><h3>Ghostify</h3><p>Out now.</p>{sc_player("ghostify")}</div>
       <div class="player"><span class="meta">New DJ mix · 33 minutes</span><h3>Riddim Part 3</h3><p>46 tracks of riddim, no breaks.</p>{sc_player("one-thing-riddim-part-3-dj-mix")}</div>
-      <div class="player"><span class="meta">DJ mix · 34 minutes</span><h3>Riddim Part 2</h3><p>33 tracks of riddim, no breaks.</p>{sc_player("one-thing-riddim-part-2-dj-mix")}</div>
       <div class="player"><span class="meta">Fan-favorite remix</span><h3>Fondue (One Thing Remix)</h3><p>The SonReal remix y'all keep asking for.</p>{sc_player("one-thing-fondue-remix")}</div>
       <div class="player wide">
         <span class="meta">Debut album · #3 Beatport Dubstep Albums</span>
