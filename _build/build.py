@@ -538,17 +538,17 @@ _h.write_text('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equiv
 
 # ---------------------------------------------------------------- VIDEO
 page("/video/", "Video | One Thing – Riddim & Dubstep DJ Sets",
-     "Watch One Thing: the 34-minute Riddim Part 2 mix, a 30-minute live DJ set, official visualizers for Gummy and Fondue (One Thing Remix), crowd clips and new drops. Dubstep, riddim and tearout from Cincinnati, Ohio.",
+     "Watch One Thing DJ live: a 30-minute set on the decks, the Riddim Part 2 mix, official visualizers for Gummy and Fondue (One Thing Remix), crowd clips and new drops. Dubstep, riddim and tearout from Cincinnati, Ohio.",
      f'''<section class="vhero">
   <div class="wrap">
     <div class="label">Video</div>
     <h1>Watch <span>the wub</span></h1>
     <p class="sub">DJ sets, studio sessions and drops from One Thing, the dubstep, riddim and tearout producer out of Cincinnati.</p>
     <div class="feature">
-      {yt(f"https://www.youtube.com/embed/{RP2_MIX}?rel=0", "One Thing - Riddim Part 2 (34 minute riddim mix)")}
+      {yt(f"https://www.youtube.com/embed/{DEMO_VIDEO}?rel=0", "One Thing live DJ set, 30 minutes")}
       <div class="feature-cap">
-        <div><span>New mix · 34 minutes · 33 tracks</span><b>One Thing – Riddim Part 2</b></div>
-        <a class="btn acid" {x(SC + "/one-thing-riddim-part-2-dj-mix")}>Listen on SoundCloud</a>
+        <div><span>Live DJ set · 30 minutes</span><b>One Thing on the decks</b></div>
+        <a class="btn acid" href="{BOOK_MAIL}">Book One Thing</a>
       </div>
     </div>
   </div>
@@ -601,10 +601,10 @@ page("/video/", "Video | One Thing – Riddim & Dubstep DJ Sets",
         </div>
       </div>
       <div class="feature">
-        {yt(f"https://www.youtube.com/embed/{DEMO_VIDEO}?rel=0", "One Thing 30-minute DJ set")}
+        {yt(f"https://www.youtube.com/embed/{RP2_MIX}?rel=0", "One Thing - Riddim Part 2 (34 minute riddim mix)")}
         <div class="feature-cap">
-          <div><span>DJ set · 30 minutes</span><b>One Thing Live DJ Set</b></div>
-          <a class="btn acid" {x(YT + "?sub_confirmation=1")}>Subscribe</a>
+          <div><span>DJ mix · 34 minutes · 33 tracks</span><b>One Thing – Riddim Part 2</b></div>
+          <a class="btn acid" {x(SC + "/one-thing-riddim-part-2-dj-mix")}>SoundCloud</a>
         </div>
       </div>
       <div class="feature">
